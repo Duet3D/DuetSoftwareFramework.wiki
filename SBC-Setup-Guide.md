@@ -1,5 +1,3 @@
-# SBC Setup Guide
-
 Starting from the Duet 3 series, Duets can be operated either in standalone or in SBC mode.
 The latter allows the usage of mini computers (like the popular Raspberry Pi 3) to control the machine operation and to make use of third-party plugins.
 
