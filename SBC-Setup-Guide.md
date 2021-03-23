@@ -47,9 +47,51 @@ Duet 3 series can be used with different SBCs and/or distributions as well.
 However, the SBC must provide an ARMv7-compatible CPU for the  required software framework to work.
 For this reason, the Raspberry Pi Zero is not supported either.
 
-### Package unstallation
+### Package installation
 
-Duet3D provides the required software collection (Duet Software Framework) via package feeds for arm and arm64. See the official [DSF README](https://github.com/Duet3D/DuetSoftwareFramework#2-apt-package-feed) for further details.
+Duet3D provides precompiled DSF packages via package feeds for Debian-based distributions running on arm or arm64 platforms.
+The following package feeds are available:
+
+| Type | Architecture | URL | Debian sources.list.d file |
+| ---- | ------------ | --- | ---------------------------|
+| stable | armv7 | http://pkg.duet3d.com/dists/stable/armv7/binary-armhf/ | deb https://pkg.duet3d.com/ stable armv7 |
+| unstable | armv7 | http://pkg.duet3d.com/dists/unstable/armv7/binary-armhf/ | deb https://pkg.duet3d.com/ unstable armv7 |
+| stable | aarch64 | http://pkg.duet3d.com/dists/stable/armv7/binary-arm64/ | deb https://pkg.duet3d.com/ stable armv7 |
+| unstable | aarch64 | http://pkg.duet3d.com/dists/unstable/armv7/binary-arm64/ | deb https://pkg.duet3d.com/ unstable armv7 |
+
+The stable feed is suitable for production whereas Duet3D encourages users to give the unstable feed a try. It contains new and experimental features that need to be tested.
+
+In order to use one of these feeds, create a new file `/etc/apt/sources.list.d/duet3d.list` and copy the file contents from one of the feeds above.
+In additon, it is necessary to add a new GPG certificate for the Duet3D package feed:
+
+```
+wget -q https://pkg.duet3d.com/duet3d.gpg
+sudo mv duet3d.gpg /etc/apt/trusted.gpg.d/
+sudo chown root:root /etc/apt/trusted.gpg.d/duet3d.gpg
+https://pkg.duet3d.com/duet3d.gpg
+```
+
+After that, update your apt package lists and install `duetsoftwareframework`:
+
+```
+sudo apt-get update
+sudo apt-get install duetsoftwareframework
+```
+
+Since the software packages come with systemd services, you can enable both the `duetcontrolserver` and `duetwebserver` services if you wish to start them on boot:
+
+```
+sudo systemctl enable duetcontrolserver
+sudo systemctl enable duetwebserver
+```
+
+In order to start the services without a reboot, run the following commands:
+
+```
+sudo systemctl start duetcontrolserver
+sudo systemctl start duetwebserver
+```
+
 It is mandatory to have DSF installed before you can continue.
 
 ### Link between the Duet and SBC
@@ -130,6 +172,20 @@ To achieve this on a Raspberry Pi, perform the following:
 
 Note it is also possible to disable the AppArmor requirement for Linux distributions that do not support it (like RedHat-based distros), but this is not encouraged and a potential security hazard.
 If this requirement is supposed to be disabled, edit `/opt/dsf/conf/plugins.json` and set `DisableAppArmor` to `true`.
+
+When the configuration steps for AppArmor are complete, enable the plugin services:
+
+```
+sudo systemctl enable duetpluginservice
+sudo systemctl enable duetpluginservice-root
+```
+
+Run the following to start them right away:
+
+```
+sudo systemctl start duetpluginservice
+sudo systemctl start duetpluginservice-root
+```
 
 ## Command-line utilities
 
