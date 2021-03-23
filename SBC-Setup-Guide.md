@@ -1,9 +1,11 @@
 Starting from the Duet 3 series, Duets can be operated either in standalone or in SBC mode.
 The latter allows the usage of mini computers (like the popular Raspberry Pi 3) to control the machine operation and to make use of third-party plugins.
 
-This guide will cover the installation of the required components.
-
 Note that the commands mentioned in this guide are supposed to be executed in a Linux terminal and not in the G-code console of the web interface.
+
+# Installation
+
+This section will cover the installation of the required components.
 
 ## Raspberry Pi installation
 
@@ -185,16 +187,11 @@ sudo systemctl start duetpluginservice
 sudo systemctl start duetpluginservice-root
 ```
 
-## Command-line utilities
-
-There are some command-line utilities for automation purposes available in the `duettools` package, which comes by default as part of the DuetPi package.
-See [here](https://github.com/Duet3D/DuetSoftwareFramework#tools) for further details.
-
-## Unstable package feed
+# Unstable package feed
 
 To get access to the latest and possibly experimental software components, it is possible to change the package feed.
 
-### Upgrading to unstable packages
+## Upgrading to unstable packages
 
 This step is relatively trivial. Be aware that potential downgrades can involve more work.
 
@@ -202,7 +199,7 @@ This step is relatively trivial. Be aware that potential downgrades can involve 
 2. Run a system update (`sudo apt update && sudo apt upgrade`)
 3. The latest unstable packages should be installed
 
-### Downgrading to stable packages
+## Downgrading to stable packages
 
 1. Uninstall the DSF plugin service (only if reverting to v3.2: `sudo apt remove -y duetpluginservice`)
 2. Change back `unstable` to `stable` in `/etc/apt/sources.list.d/duet3d.list`
@@ -212,14 +209,14 @@ This step is relatively trivial. Be aware that potential downgrades can involve 
 6. Downgrade RepRapFirmware (`sudo dpkg -i --force-depends ./reprapfirmware*.deb`)
 7. Downgrade DSF (`sudo apt install -y --allow-downgrades duetsoftwareframework/stable duetcontrolserver/stable duetwebserver/stable duettools/stable duetruntime/stable duetwebcontrol/stable`)
 
-## Troubleshooting
+# Troubleshooting
 
 If things are not going as expected, there are several ways for investigation.
 The typical reason why DSF fails to start is because there is an SD card present in the Duet.
 
 **In SBC mode the SD card must not be present in the Duet. If it is, remove it and reset the board.**
 
-### Failed to connect to Duet (DCS not started)
+## Failed to connect to Duet (DCS not started)
 
 If you get this message, it means that the main service communicating with RepRapFirmware failed to start.
 This usually means that the connection between the Duet and SBC has been interrupted.
@@ -227,16 +224,16 @@ This usually means that the connection between the Duet and SBC has been interru
 To acquire further details about this message, access the service logs from this particular unit by running `journalctl -u duetcontrolserver -e`.
 This will output the latest logs and it will - if applicable - report why DCS failed to start.
 
-#### Timeout while waiting for transfer ready pin
+### Timeout while waiting for transfer ready pin
 
 This error message means the service attempted to wait for a signal on the transfer ready pin (pin 22 on the expansion header) but it timed out while doing so.
 
-#### Board is not available (no header)
+### Board is not available (no header)
 
 When DSF gets a signal over the transfer ready pin, it attempts to exchange data over SPI. If the received data is completely empty, this error message is generated.
 This error message indicates a problem with the SPI peripheral either on the Duet or on the SBC. Check the continuity between the SPI pins on the Duet and SBC sides.
 
-### Trivial checks
+## Trivial checks
 
 If you get communication issues between the Duet and SBC, perform the following steps first:
 
@@ -248,7 +245,7 @@ If you get communication issues between the Duet and SBC, perform the following 
 
 In case these steps haven't improved the situation, you can proceed with the following checks.
 
-### Measure continuity of the ribbon cable
+## Measure continuity of the ribbon cable
 
 Disconnect the power source from your SBC and Duet. Then take a multimeter and check if there is continuity between the Duet and SBC of the following pins
 
@@ -263,7 +260,7 @@ Disconnect the power source from your SBC and Duet. Then take a multimeter and c
 
 If there is no or bad continuity between any of the pins, consider replacing the cable.
 
-### Testing GPIO capability of the SBC
+## Testing GPIO capability of the SBC
 
 *This type of check is recommended if you get "Timeout while waiting for transfer ready pin"*
 
@@ -282,7 +279,7 @@ Note that the gpio chip name and the pin number may vary if you are not using a 
 If the expected results do not match the command outputs, it is likely that the GPIO peripheral of your SBC is damaged.
 In this case it is a good idea to replace the affected SBC.
 
-### Check SPI data lines in loopback mode
+## Check SPI data lines in loopback mode
 
 *This type of check is recommended if you get "Board is not available"*
 
@@ -314,7 +311,7 @@ F0 0D
 Note the last section of the output above (`FF FF ...`) should match.
 If you get only `00` or `FF` there, it is likely that the SPI peripheral of your SBC is broken.
 
-### Web interface not updating
+## Web interface not updating
 
 If the web interface appears to be frozen but still reacts to incoming commands, it is very likely that you are trying to run an unsupported firmware version.
 To resolve this problem, the easiest solution is to send `M997` over the web interface or code console.
@@ -322,7 +319,7 @@ To resolve this problem, the easiest solution is to send `M997` over the web int
 In case this method does not resolve this problem, open a terminal and run `journalctl -u duetcontrolserver -f`.
 This will show you the log including new messages being written. If you see any kind of exception there, please file a new issue on [GitHub](https://github.com/Duet3D/DuetSoftwareFramework) and share the console output plus the output of `M122`.
 
-### Increasing log level
+## Increasing log level
 
 To obtain more data for potential debugging it is possible to adjust the log level of the DCS service.
 This can be done by changing `LogLevel` in `/opt/dsf/conf/config.json` from `info` to `debug`.
@@ -330,7 +327,7 @@ This can be done by changing `LogLevel` in `/opt/dsf/conf/config.json` from `inf
 Once this change has been made, restart the DCS service to apply it (`sudo systemctl restart duetcontrolserver`).
 After that you can follow potential debug messages in a terminal by running `journalctl -u duetcontrolserver -f`.
 
-### Further troubleshooting
+## Further troubleshooting
 
 If none of the described steps helped, please open a new thread on the [forum](https://forum.duet3d.com).
 Note that support requests on GitHub will be closed immediately.
