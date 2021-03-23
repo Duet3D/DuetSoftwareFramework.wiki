@@ -1,9 +1,7 @@
-# REST API
-
 DuetWebServer provides a RESTful API that is primarily targeted at Duet Web Control.
 In the following these endpoints are described. Note that these endpoints differ from those provided by RepRapFirmware's native network interface.
 
-## WS /machine
+# WS /machine
 
 WebSocket request for object model subscriptions. When a client connects, the web server registers a new HTTP user session in the object model.
 After that, the whole object model is sent from the web server to a client in JSON format. When the client has processed this response, it responds by sending `OK\n` (\n is NL) to acknowledge the receipt.
@@ -16,7 +14,7 @@ Although the WebSocket server implements a server-side keep-alive interval, this
 
 If the query is no WebSocket, HTTP code `400` is returned.
 
-## GET /machine/status
+# GET /machine/status
 
 Query the full machine model. The model is returned as a JSON object.
 
@@ -27,7 +25,7 @@ Returns one of these HTTP status codes:
 - `502`: Incompatible DCS version
 - `503`: DCS is unavailable
 
-## POST /machine/code
+# POST /machine/code
 
 Execute plain G/M/T-code(s) from the raw request body and return the G-code response when done.
 
@@ -38,7 +36,7 @@ Returns one of these HTTP status codes:
 - `502`: Incompatible DCS version
 - `503`: DCS is unavailable
 
-## GET /machine/file/\{filename\}
+# GET /machine/file/\{filename\}
 
 Download a file. The file path is translated to a physical file path.
 
@@ -50,7 +48,7 @@ Returns one of these HTTP status codes:
 - `502`: Incompatible DCS version
 - `503`: DCS is unavailable
 
-## PUT /machine/file/\{filename\}
+# PUT /machine/file/\{filename\}
 
 Upload a file. The file path is translated to a physical file path. The body payload is the file content.
 
@@ -61,7 +59,7 @@ Returns one of these HTTP status codes:
 - `502`: Incompatible DCS version
 - `503`: DCS is unavailable
 
-## GET /machine/fileinfo/\{filename\}
+# GET /machine/fileinfo/\{filename\}
 
 Parse a given G-code file and return information about this job file as a JSON object.
 See [API Documentation](https://duet3d.github.io/DuetSoftwareFramework/api/DuetAPI.Machine.ParsedFileInfo.html) for further information about the object returned.
@@ -73,7 +71,7 @@ Returns one of these HTTP status codes:
 - `502`: Incompatible DCS version
 - `503`: DCS is unavailable
 
-## DELETE /machine/file/\{filename\}
+# DELETE /machine/file/\{filename\}
 
 Delete a file or directory. The file path is translated to a physical file path.
 
@@ -85,7 +83,7 @@ Returns one of these HTTP status codes:
 - `502`: Incompatible DCS version
 - `503`: DCS is unavailable
 
-## POST /machine/file/move
+# POST /machine/file/move
 
 Move a file or directory from a to b. The file paths are translated to physical file paths.
 This query uses the following parameters as an `application/x-www-form-urlencoded`:
@@ -102,7 +100,7 @@ Returns one of these HTTP status codes:
 - `502`: Incompatible DCS version
 - `503`: DCS is unavailable
 
-## GET /machine/directory/\{directory\}
+# GET /machine/directory/\{directory\}
 
 Get a file list of the given directory. The directory path is translated to a physical file path.
 
@@ -137,7 +135,7 @@ Returns one of these HTTP status codes:
 - `502`: Incompatible DCS version
 - `503`: DCS is unavailable
 
-## PUT /machine/plugin
+# PUT /machine/plugin
 
 Install or upgrade a plugin ZIP file. The body payload is the ZIP file content.
 
@@ -148,7 +146,7 @@ Returns one of these HTTP status codes:
 - `502`: Incompatible DCS version
 - `503`: DCS is unavailable
 
-## DELETE /machine/plugin
+# DELETE /machine/plugin
 
 Uninstall a plugin. The body payload is the name of the plugin to remove.
 
@@ -159,7 +157,7 @@ Returns one of these HTTP status codes:
 - `502`: Incompatible DCS version
 - `503`: DCS is unavailable
 
-## PATCH /machine/plugin
+# PATCH /machine/plugin
 
 Set plugin data in the object model if there is no SBC executable. The body payload is JSON in the format
 
@@ -180,7 +178,7 @@ Returns one of these HTTP status codes:
 - `502`: Incompatible DCS version
 - `503`: DCS is unavailable
 
-## POST /machine/startPlugin
+# POST /machine/startPlugin
 
 Start a plugin on the SBC. The body payload is the name of the plugin to start.
 This does nothing if a plugin has already been started.
@@ -190,7 +188,7 @@ This does nothing if a plugin has already been started.
 - `502`: Incompatible DCS version
 - `503`: DCS is unavailable
 
-## POST /machine/stopPlugin
+# POST /machine/stopPlugin
 
 Stop a plugin on the SBC. The body payload is the name of the plugin to stop.
 This does nothing if a plugin has already been stopped.
