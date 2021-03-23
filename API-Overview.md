@@ -1,5 +1,5 @@
 DSF provides a powerful API aimed at expandability and flexibility. The easiest way to get started with it is to obtain the .NET package called `DuetAPIClient`.
-Both the API and the API client are available as nuget packages (see [here](https://www.nuget.org/packages/DuetAPI) and [here](https://www.nuget.org/packages/DuetAPIClient)). Other API clients can be found [here](https://github.com/Duet3D/DSF-APIs).
+Both the API and the API client are available as NuGet packages (see [here](https://www.nuget.org/packages/DuetAPI) and [here](https://www.nuget.org/packages/DuetAPIClient)). Other API clients can be found [here](https://github.com/Duet3D/DSF-APIs).
 
 To get a basic idea how the .NET-based DuetAPIClient works, check out the source code of the [CodeConsole utility](src/CodeConsole/Program.cs) and the [code documentation](https://duet3d.github.io/DuetSoftwareFramework/api/DuetAPIClient.html).
 
@@ -7,8 +7,6 @@ The .NET-based API libraries are - unlike the other DSF components - licensed un
 If you wish to build your own API client, it is strongly recommended to follow the DuetAPIClient implementation because it properly documents and handles possible exceptions of every command.
 
 Note that DSF 3.2 requires permissions for third-party plugins that are installed from the web interface. Please see the [plugins](PLUGINS.md) documentation for further details.
-
-#
 
 # Inter-Process Communication
 
