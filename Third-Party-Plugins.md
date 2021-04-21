@@ -40,7 +40,7 @@ Every plugin must provide a `plugin.json` in the root of its ZIP bundle. It may 
   "sbcDsfVersion": null,
   "sbcExecutable": null,
   "sbcExecutableArguments": null,
-  "sbcExtraExecutables": null,
+  "sbcExtraExecutables": [],
   "sbcOutputRedirected": true,
   "sbcPermissions": [],
   "sbcPackageDependencies": [],
