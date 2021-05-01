@@ -19,7 +19,7 @@ Once a connection has been established, DCS sends a welcome message in JSON form
 ```
 {
     "id": 12,
-    "version": 3
+    "version": 11
 }
 ```
 
@@ -28,7 +28,8 @@ Once this object has been received, the client is supposed to either close the c
 
 ```
 {
-    "mode": "Command"
+    "mode": "Command",
+    "version": 11
 }
 ```
 
