@@ -251,6 +251,7 @@ Disconnect the power source from your SBC and Duet. Then take a multimeter and c
 
 | Pin Number | Description |
 |------------|-------------|
+| 17 | +3.3V |
 | 19 | MOSI |
 | 20 | GND |
 | 21 | MISO |
@@ -259,6 +260,8 @@ Disconnect the power source from your SBC and Duet. Then take a multimeter and c
 | 24 | CS0 |
 
 If there is no or bad continuity between any of the pins, consider replacing the cable.
+
+Note that pin 17 is required to turn on the TfrRdy and MISO pins unless you are using a Duet 3 MB6HC v1.0 or older.
 
 ## Testing GPIO capability of the SBC
 
