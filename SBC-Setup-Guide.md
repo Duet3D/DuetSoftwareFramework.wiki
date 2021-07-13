@@ -195,14 +195,14 @@ To get access to the latest and possibly experimental software components, it is
 
 This step is relatively trivial. Be aware that potential downgrades can involve more work.
 
-1. Change `stable` to `unstable` in `/etc/apt/sources.list.d/duet3d.list` 
+1. Change `stable` to `unstable` in `/etc/apt/sources.list.d/duet3d.list` (`sudo bash -c "echo 'deb https://pkg.duet3d.com/ unstable armv7' > /etc/apt/sources.list.d/duet3d.list")
 2. Run a system update (`sudo apt update && sudo apt upgrade`)
 3. The latest unstable packages should be installed
 
 ## Downgrading to stable packages
 
 1. Uninstall the DSF plugin service (only if reverting to v3.2: `sudo apt remove -y duetpluginservice`)
-2. Change back `unstable` to `stable` in `/etc/apt/sources.list.d/duet3d.list`
+2. Change back `unstable` to `stable` in `/etc/apt/sources.list.d/duet3d.list` (`sudo bash -c "echo 'deb https://pkg.duet3d.com/ stable armv7' > /etc/apt/sources.list.d/duet3d.list")
 3. Refresh the package lists (`sudo apt update`)
 4. Remove potentially left-over RRF packages (`rm -f ./reprapfirmware*.deb`)
 5. Download the latest stable RepRapFirmware package (`apt download reprapfirmware/stable`)
