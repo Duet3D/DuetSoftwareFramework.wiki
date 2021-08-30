@@ -1,7 +1,7 @@
 DuetWebServer provides a RESTful API that is primarily targeted at Duet Web Control.
 In the following these endpoints are described. Note that these endpoints differ from those provided by RepRapFirmware's native network interface.
 
-# GET /machine/connect?password=XXX
+# GET /machine/connect?password=\{password\}
 
 Establish a connection to the SBC and check the given password. The default password (in case none is set) is `reprap`. If no password is expected, the `password` key can be omitted.
 
@@ -39,7 +39,7 @@ Returns one of these HTTP status codes:
 - `502`: Incompatible DCS version
 - `503`: DCS is unavailable
 
-# WS /machine(?sessionKey=<KEY>)
+# WS /machine(?sessionKey=\{sessionKey\})
 
 _If password protection is enabled, make sure to pass the optional sessionKey parameter as described in the GET /machine/connect request_
 
