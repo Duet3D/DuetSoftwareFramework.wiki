@@ -28,6 +28,15 @@ Returns one of these HTTP status codes:
 - `502`: Incompatible DCS version
 - `503`: DCS is unavailable
 
+# GET /machine/noop
+
+Do nothing. May be used to ping the machine or to keep the HTTP session alive
+
+Returns one of these HTTP status codes:
+
+- `204`: No Content
+- `403`: Forbidden (missing or invalid `X-Session-Key` header)
+
 # GET /machine/disconnect
 
 Disconnect from the machine again. Make sure to have `X-Session-Key` set if you use this request.
