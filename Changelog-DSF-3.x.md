@@ -1,5 +1,12 @@
+Version 3.4-b6
+==============
+
+Bug fixes:
+- systemd services for DuetPluginService did not wait for processes to start
+- Some expression values like DateTime, ULong, and Null were not supported by DSF
+
 Version 3.4-b5
-=================
+==============
 
 Changed behaviour:
 - `config-override.g` is now written by RepRapFirmware
