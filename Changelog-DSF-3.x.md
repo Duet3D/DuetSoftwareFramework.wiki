@@ -1,7 +1,14 @@
 Version 3.4-b6
 ==============
 
+New features:
+- Number of glitches on the TransferReady pin are now recorded for diagnostics
+
+Changed behaviour:
+- Plugin service notifies systemd about start after plugin manifests are loaded
+
 Bug fixes:
+- DCS could complain about plugin services if they terminated during shutdown
 - systemd services for DuetPluginService did not wait for processes to start
 - Some expression values like DateTime, ULong, and Null were not supported by DSF
 - Web server took a few seconds to stop if a WebSocket client was connected
