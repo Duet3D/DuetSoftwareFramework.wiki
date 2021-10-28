@@ -5,6 +5,7 @@ Bug fixes:
 - systemd services for DuetPluginService did not wait for processes to start
 - Some expression values like DateTime, ULong, and Null were not supported by DSF
 - Web server took a few seconds to stop if a WebSocket client was connected
+- Noise on the TfrRdy pin could make DCS get out of sync with RRF after updating the firmware (only in `NoTerminate` mode)
 
 Version 3.4-b5
 ==============
