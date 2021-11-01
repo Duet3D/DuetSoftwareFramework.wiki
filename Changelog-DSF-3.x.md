@@ -3,9 +3,12 @@ Version 3.4-b6
 
 New features:
 - Number of glitches on the TransferReady pin are now recorded for diagnostics
+- DCS uses proper return codes and saves the error reason on startup to `/run/dsf/dcs.err`
+- DWS forwards the DCS start error to DWC if it is available
 
 Changed behaviour:
 - Plugin service notifies systemd about start after plugin manifests are loaded
+- Default UNIX socket for DSF now points to `/run/dsf/dcs.sock` rather than to `/var/run/dsf/dcs.sock` (`/var/run` is usually symlinked to `/run`)
 
 Bug fixes:
 - DCS could complain about plugin services if they terminated during shutdown
