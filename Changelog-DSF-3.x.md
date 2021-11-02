@@ -16,6 +16,8 @@ Bug fixes:
 - Some expression values like DateTime, ULong, and Null were not supported by DSF
 - Web server took a few seconds to stop if a WebSocket client was connected
 - Noise on the TfrRdy pin could make DCS get out of sync with RRF after updating the firmware (only in `NoTerminateOnReset` mode)
+- DCS could send invalid collection values in patch mode
+- DuetHttpClient did not reconnect under certain circumstances
 
 Version 3.4-b5
 ==============
