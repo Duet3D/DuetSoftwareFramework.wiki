@@ -9,6 +9,7 @@ New features:
 Changed behaviour:
 - Plugin service notifies systemd about start after plugin manifests are loaded
 - Default UNIX socket for DSF now points to `/run/dsf/dcs.sock` rather than to `/var/run/dsf/dcs.sock` (`/var/run` is usually symlinked to `/run`)
+- Removed special heightmap code from DSF so that RRF can now read and write heightmap files on its own
 
 Bug fixes:
 - DCS could complain about plugin services if they terminated during shutdown
