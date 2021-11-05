@@ -19,6 +19,8 @@ Bug fixes:
 - Noise on the TfrRdy pin could make DCS get out of sync with RRF after updating the firmware (only in `NoTerminateOnReset` mode)
 - DCS could send invalid collection values in patch mode
 - DuetHttpClient did not reconnect under certain circumstances
+- G-code filenames starting with digits (but not paths like `0:/gcodes/`) could cause exceptions
+- If the first or last G1 Z parameter were an expression, the file info may not be parsed
 
 Version 3.4-b5
 ==============
