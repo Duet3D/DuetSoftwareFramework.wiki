@@ -2,7 +2,7 @@ Version 3.4-future
 ==============
 
 Upgrade notes:
-- It is recommended to disable the `rsyslog` service on DuetPi installations to prevent excessive growth of log files. To do this, run the following command in a Linux terminal: `sudo systemctl stop rsyslogd && sudo systemctl disable rsyslogd`
+- It is recommended to disable the `rsyslog` service on DuetPi installations to prevent excessive growth of log files. To do this, run the following command in a Linux terminal: `sudo systemctl stop rsyslog && sudo systemctl disable rsyslog`
 
 Bug fixes:
 - PrusaSlicer print requests were dropped due to incorrect content type (DWS expects `text/plain` but gets `application/x-www-form-urlencoded`)
