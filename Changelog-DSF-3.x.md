@@ -4,6 +4,13 @@ Version 3.4-b7
 Upgrade notes:
 - It is recommended to disable the `rsyslog` service on DuetPi installations to prevent excessive growth of log files. To do this, run the following command in a Linux terminal: `sudo systemctl stop rsyslog && sudo systemctl disable rsyslog`
 
+New features:
+- Added back "Install Update" button on Settings -> Machine-Specific page (only for standalone mode)
+
+Changed behaviour:
+- Integrated and external plugins are now listed on the same settings page
+- External plugins can be installed using a new button on the plugins page
+
 Bug fixes:
 - PrusaSlicer print requests were dropped due to incorrect content type (DWS expects `text/plain` but gets `application/x-www-form-urlencoded`)
 - On some setups the periodic updater task locked the object model for 1.5s causing print artifacts due to slow SPI communication
