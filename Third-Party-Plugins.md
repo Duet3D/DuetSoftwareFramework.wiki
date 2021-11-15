@@ -70,7 +70,7 @@ In case your plugin needs one or more plugins to be loaded first, you can specif
 
 Like for DWC, dependencies to other plugins may be defined for SBC components. Specify the ID(s) of required plugin(s) in `sbcPluginDependencies` to ensure they are started before your plugin. In addition, package dependencies from `apt` can be specified in the `sbcPackageDependencies` list. These packages are attempted to be installed as part of the plugin installation routine.
 
-## Permissions
+## SBC Permissions
 
 Starting from DSF 3.3, third-party plugins may be installed from the web interface.
 In order to maintain security, a user installing new plugins is asked for the required permissions before
