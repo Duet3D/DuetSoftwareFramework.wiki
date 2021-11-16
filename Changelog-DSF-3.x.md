@@ -15,6 +15,7 @@ Bug fixes:
 - PrusaSlicer print requests were dropped due to incorrect content type (DWS expects `text/plain` but gets `application/x-www-form-urlencoded`)
 - On some setups the periodic updater task locked the object model for 1.5s causing print artifacts due to slow SPI communication
 - `M999` from a macro file could hang with DuetPiManagementPlugin enabled
+- Quoted characters were incorrectly treated in keyword arguments
 
 Version 3.4-b6
 ==============
