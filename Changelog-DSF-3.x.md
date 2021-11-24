@@ -3,6 +3,7 @@ Version 3.4-b7
 
 Upgrade notes:
 - It is recommended to disable the `rsyslog` service on DuetPi installations to prevent excessive growth of log files. To do this, run the following command in a Linux terminal: `sudo systemctl stop rsyslog && sudo systemctl disable rsyslog`
+- There is a new SBC permission for webcam access. To allow DSF plugins to access the webcam(s), you must run `sudo gpasswd -a dsf video` once
 
 New features:
 - Added back "Install Update" button on Settings -> Machine-Specific page (only for standalone mode)
