@@ -201,13 +201,12 @@ This step is relatively trivial. Be aware that potential downgrades can involve 
 
 ## Downgrading to stable packages
 
-1. Uninstall the DSF plugin service (only if reverting to v3.2: `sudo apt remove -y duetpluginservice`)
-2. Change back `unstable` to `stable` in `/etc/apt/sources.list.d/duet3d.list` (`sudo bash -c "echo 'deb https://pkg.duet3d.com/ stable armv7' > /etc/apt/sources.list.d/duet3d.list"`)
-3. Refresh the package lists (`sudo apt update`)
-4. Remove potentially left-over RRF packages (`rm -f ./reprapfirmware*.deb`)
-5. Download the latest stable RepRapFirmware package (`apt download reprapfirmware/stable`)
-6. Downgrade RepRapFirmware (`sudo dpkg -i --force-depends ./reprapfirmware*.deb`)
-7. Downgrade DSF (`sudo apt install -y --allow-downgrades duetsoftwareframework/stable duetcontrolserver/stable duetwebserver/stable duettools/stable duetruntime/stable duetwebcontrol/stable`)
+1. Change back `unstable` to `stable` in `/etc/apt/sources.list.d/duet3d.list` (`sudo bash -c "echo 'deb https://pkg.duet3d.com/ stable armv7' > /etc/apt/sources.list.d/duet3d.list"`)
+2. Refresh the package lists (`sudo apt update`)
+3. Remove potentially left-over RRF packages (`rm -f ./reprapfirmware*.deb`)
+4. Download the latest stable RepRapFirmware package (`apt download reprapfirmware/stable`)
+5. Downgrade RepRapFirmware (`sudo dpkg -i --force-depends ./reprapfirmware*.deb`)
+6. Downgrade DSF (`sudo apt install -y --allow-downgrades duetsoftwareframework/stable duetcontrolserver/stable duetwebserver/stable duetpluginservice/stable duettools/stable duetruntime/stable duetwebcontrol/stable`)
 
 # Troubleshooting
 
