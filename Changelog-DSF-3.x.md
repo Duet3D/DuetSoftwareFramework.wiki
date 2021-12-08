@@ -1,4 +1,4 @@
-Version 3.4-b7
+Version 3.4-b7 (in preparation)
 ==============
 
 Upgrade notes:
