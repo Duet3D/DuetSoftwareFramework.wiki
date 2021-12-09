@@ -20,7 +20,8 @@ Bug fixes:
 - Quoted characters were incorrectly treated in keyword arguments
 - Multiple filament usages from a single-line comment were not properly parsed
 - Error handling for file lists wasn't working as expected
-- Driver IDs for the D axis and lower-case axis letters were not correctly converted
+- Only up to 9 axes could be configured
+- Parameter letters were always converted to upper-case
 
 Version 3.4-b6
 ==============
