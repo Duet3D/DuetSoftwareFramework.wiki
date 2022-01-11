@@ -206,7 +206,7 @@ This step is relatively trivial. Be aware that potential downgrades can involve 
 3. Remove potentially left-over RRF packages (`rm -f ./reprapfirmware*.deb`)
 4. Download the latest stable RepRapFirmware package (`apt download reprapfirmware/stable`)
 5. Downgrade RepRapFirmware (`sudo dpkg -i --force-depends ./reprapfirmware*.deb`)
-6. Downgrade DSF (`sudo apt install -y --allow-downgrades duetsoftwareframework/stable duetcontrolserver/stable duetwebserver/stable duetpluginservice/stable duettools/stable duetruntime/stable duetwebcontrol/stable`)
+6. Downgrade DSF (`sudo apt install -y --allow-downgrades duetsoftwareframework/stable duetcontrolserver/stable duetwebserver/stable duetpluginservice/stable duetpimanagementplugin/stable duettools/stable duetruntime/stable duetwebcontrol/stable`)
 
 # Troubleshooting
 
