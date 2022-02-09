@@ -49,7 +49,7 @@ Bug fixes:
 - Global variables in the OM were not cleared when DSF lost connection to RRF
 - When prints were paused during macros, under special cirumstances the macro was run again on resume
 
-Version 3.2.0-rc2
+Version 3.2-rc2
 ================
 
 Compatible files:
@@ -68,7 +68,7 @@ Bug fixes:
 - M501 could freeze if no config-override.g was found
 - "Macro not found" warning messages were not output as part of code results
 
-Version 3.2.0-rc1
+Version 3.2-rc1
 ================
 
 Compatible files:
