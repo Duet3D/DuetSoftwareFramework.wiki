@@ -1,3 +1,21 @@
+Version 3.4-rc1
+===============
+
+Compatible versions:
+- RepRapFirmware 3.4-rc1
+- DuetWebControl 3.4-rc1
+
+New features:
+- Added thumbnail support
+
+Changed behaviour:
+- DuetPiManagementPlugin uses relative file paths to support more Linux distros
+
+Bug fixes:
+- Tool for custom HTTP endpoints did not replace query values when starting other programs
+- Packaged plugins (like duetpimanagementplugin) could be uninstalled using DWC
+- Removed redundant info message during upgrade from removal script
+
 Version 3.3-rc3
 ===============
 
