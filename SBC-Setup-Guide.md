@@ -68,7 +68,6 @@ In additon, it is necessary to add a new GPG certificate for the Duet3D package 
 wget -q https://pkg.duet3d.com/duet3d.gpg
 sudo mv duet3d.gpg /etc/apt/trusted.gpg.d/
 sudo chown root:root /etc/apt/trusted.gpg.d/duet3d.gpg
-https://pkg.duet3d.com/duet3d.gpg
 ```
 
 After that, update your apt package lists and install `duetsoftwareframework`:
