@@ -44,6 +44,7 @@ Every plugin must provide a `plugin.json` in the root of its ZIP bundle. It may 
   "sbcOutputRedirected": true,
   "sbcPermissions": [],
   "sbcPackageDependencies": [],
+  "sbcPythonDependencies": [],
   "sbcPluginDependencies": [],
   "rrfVersion": null,
   "data": {}
@@ -53,6 +54,8 @@ Every plugin must provide a `plugin.json` in the root of its ZIP bundle. It may 
 where unused attributes may be omitted. Values for `id`, `name`, and `author` must be always specified.
 
 `id` must be a simple string consisting only of alphanumeric characters and it must not exceed 32 characters. `name` may consist only of alphanumeric characters, spaces, dashes (`-`), and underscores (`_`). It must not be empty and may not exceed 64 characters.
+
+`sbcPythonDependencies` has been introduced with DSF 3.4.
 
 ### Version Dependencies
 
