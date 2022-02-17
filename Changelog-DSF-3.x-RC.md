@@ -1,3 +1,24 @@
+Version 3.4-rc2
+===============
+
+Compatible versions:
+- RepRapFirmware 3.4-rc2
+- DuetWebControl 3.4-rc2
+
+Upgrade notes:
+- DSF uses `pip` for management of third-party Python libraries. It is recommended to install it using `sudo apt install python3-pip`
+- The default group of I2C device nodes is now `gpio`. If you are using I2C, make sure that applications accessing it are part of the gpio group (e.g. via `gpasswd -a <user> gpio`)
+
+New features:
+- Implemented new GPIO permission (includes I2C and SPI devices) for third-party plugins
+- Added new array to plugin manifest allowing custom installation of Python libraries via pip (requires pip to be installed first)
+
+Bug fixes:
+- DWC launch script was not included in the source files
+- Even object heights were not correctly processed
+- duettools package was not fully updated before the update of duetpimanagementplugin started resulting in possible (yet harmless) error messages
+- 
+
 Version 3.4-rc1
 ===============
 
