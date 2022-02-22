@@ -20,6 +20,8 @@ Bug fixes:
 - duettools package was not fully updated before the update of duetpimanagementplugin started resulting in possible (yet harmless) error messages
 - M997 and M999 could show "Operation has been cancelled" rather than completing normally
 - When plugins were uninstalled and they were auto-started, they were not removed from the auto-start list
+- Update prompt did not display expansion board names
+- Absolute file paths without leading slash (e.g. `M98 P"0:macros/foo.g"` instead of `M98 P"0:/macros/foo.g"`) were not correctly processed by DSF
 
 Version 3.4-rc1
 ===============
