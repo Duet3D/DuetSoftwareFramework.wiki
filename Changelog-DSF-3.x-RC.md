@@ -12,12 +12,14 @@ Upgrade notes:
 New features:
 - Implemented new GPIO permission (includes I2C and SPI devices) for third-party plugins
 - Added new array to plugin manifest allowing custom installation of Python libraries via pip (requires pip to be installed first)
+- Thumbnail data is now checked for valid base64 content before it is assigned
 
 Bug fixes:
 - DWC launch script was not included in the source files
 - Even object heights were not correctly processed
 - duettools package was not fully updated before the update of duetpimanagementplugin started resulting in possible (yet harmless) error messages
-- 
+- M997 and M999 could show "Operation has been cancelled" rather than completing normally
+- When plugins were uninstalled and they were auto-started, they were not removed from the auto-start list
 
 Version 3.4-rc1
 ===============
