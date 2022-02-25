@@ -8,7 +8,7 @@ Compatible versions:
 Upgrade notes:
 - Now DSF uses `pip` for management of third-party Python libraries. It is recommended to install it using `sudo apt install python3-pip`
 - The default group of I²C device nodes has been changed to `gpio`. If you are using I²C, make sure that applications accessing it are part of the `gpio` group (e.g. via `gpasswd -a <user> gpio`)
-- When you upgrade the DuetPiManagementPlugin package from v3.3, you will see an error message due to a missing dependency of the old package being upgraded (`Error: An assembly specified in the application dependencies manifest (PluginManager.deps.json) was not found`). You can ignore this message, it should be fixed in v3.4-rc1 or newer.
+- When you upgrade the DuetPiManagementPlugin package from v3.4-b6 or older, you will see an error message due to a missing dependency of the old package being upgraded (`Error: An assembly specified in the application dependencies manifest (PluginManager.deps.json) was not found`). You can ignore this message, it should be fixed in v3.4-rc1 or newer.
 
 New features:
 - Implemented new GPIO permission (includes I2C and SPI devices) for third-party plugins
