@@ -112,7 +112,9 @@ DSF 3.2 introduces the following set of permissions:
 | FileSystemAccess | Read and write to all files |
 | LaunchProcesses | Launch new processes |
 | NetworkAccess | Stand-alone network access |
-| SuperUser | Plugin runs as super-user (potentially dangerous) |
+| WebcamAccess | Access webcam devices |
+| GpioAccess | Access GPIO devices (`/dev/gpiochip*`) and SPI/I2C devices (`/dev/spidev*`, `/dev/i2c*`) |
+| SuperUser | Plugin runs as super-user (potentially dangerous, requires extra configuration steps) |
 
 ### Required Permissions for each Command
 
