@@ -75,9 +75,12 @@ Returns one of these HTTP status codes:
 - `502`: Incompatible DCS version
 - `503`: DCS is unavailable
 
-# POST /machine/code
+# POST /machine/code?async=\{true/false\}
 
 Execute plain G/M/T-code(s) from the raw request body and return the G-code response when done.
+
+The optional `async` parameter defines whether the request shall block until the code has been executed.
+If it is set to `true` and a code reply is generated, the reply is output as a generic message.
 
 Returns one of these HTTP status codes:
 
