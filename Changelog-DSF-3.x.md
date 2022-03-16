@@ -25,6 +25,7 @@ Changed behaviour:
 - SPI link timing is not controlled by DCS any more, instead RRF does this (see also M576)
 - Filament management is now done exclusively by RRF
 - Removed deprecated `CodeResult` class from API in favour of `Message` class
+- DuetPiManagementPlugin uses relative file paths to support more Linux distros
 
 Bug fixes:
 - DWC launch script was not included in the source files
@@ -57,6 +58,9 @@ Bug fixes:
 - Error handling for file lists wasn't working as expected
 - Only up to 9 axes could be configured
 - Parameter letters were always converted to upper-case
+- Tool for custom HTTP endpoints did not replace query values when starting other programs
+- Packaged plugins (like duetpimanagementplugin) could be uninstalled using DWC
+- Removed redundant info message during upgrade from removal script
 
 Version 3.3.0
 =============
