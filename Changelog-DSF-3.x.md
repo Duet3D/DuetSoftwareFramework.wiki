@@ -16,6 +16,7 @@ New features:
 - Added HTTP password protection (`M551`) using new `/machine/connect` and `/machine/disconnect` endpoints (default tiemout on idle is 8s)
 - Implemented new class library for remote management of Duets in standalone or SBC mode (DuetHttpClient)
 - Added new HTTP endpoint `/machine/noop` to keep HTTP sessions alive on demand
+- Added optional `async` flag to `/machine/code` endpoint
 - DCS uses proper return codes and saves the error reason on startup to /run/dsf/dcs.err which is provided to DWC if necessary
 
 Changed behaviour:
@@ -26,6 +27,7 @@ Changed behaviour:
 - Filament management is now done exclusively by RRF
 - Removed deprecated `CodeResult` class from API in favour of `Message` class
 - DuetPiManagementPlugin uses relative file paths to support more Linux distros
+- Mainboard is automatically reset when only expansion boards have been updated
 
 Bug fixes:
 - DWC launch script was not included in the source files
@@ -61,6 +63,18 @@ Bug fixes:
 - Tool for custom HTTP endpoints did not replace query values when starting other programs
 - Packaged plugins (like duetpimanagementplugin) could be uninstalled using DWC
 - Removed redundant info message during upgrade from removal script
+- Blackslashes in file paths were not translated to slashes
+
+Changes since v3.4-rc2:
+- Use async instead of sync disposables where possible
+- Added new flag `ExecuteAsynchronously` to `SimpleCode` API command
+- Added optional `async` parameter to `/machine/code` endpoint and optional `readThumbnailContent` parameter to `/machine/fileinfo` endpoint
+- Implemented new watchdog tasks to kill DCS after a few seconds if M112/M999 takes too long
+- Codes being intercepted are now reported from `M122`
+- Mainboard is automatically reset when only expansion boards have been updated
+- Bug fix: M38 wasn't working
+- Bug fix: Blackslashes in file paths were not translated to slashes
+- Bug fix: WebSocket connections could be terminated before `InstallSystemPackage` HTTP request completed
 
 Version 3.3.0
 =============
