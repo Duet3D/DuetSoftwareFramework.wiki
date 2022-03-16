@@ -1,3 +1,63 @@
+Version 3.4.0
+=============
+
+Upgrade notes since version 3.3:
+- From now on DSF uses `pip` for management of third-party Python libraries. It is recommended to install it using `sudo apt install python3-pip`
+- The default group of I²C device nodes has been changed to `gpio`. If you are using I²C from a non-root user, make sure that applications accessing it are part of the `gpio` group (e.g. via `gpasswd -a <user> gpio`)
+- When you upgrade the DuetPiManagementPlugin package from v3.4-b6 or older, you will see an error message due to a missing dependency of the old package being upgraded (`Error: An assembly specified in the application dependencies manifest (PluginManager.deps.json) was not found`). You can ignore this message, it should be fixed as soon as v3.4-rc1 or newer is installed.
+
+New features:
+- Implemented new GPIO (includes I²C and SPI devices) and webcam permissions for third-party plugins
+- Thumbnail data is checked for valid base64 content before it is assigned
+- DuetPiManagementPlugin now supports (un-)mounting of devices via `M21`/`M22`
+- RRF can now read and write files on the SBC
+- Added support for array expressions
+- Added support for new `InvalidateChannel` API command allowing plugins to cancel queued codes and files
+- Added HTTP password protection (`M551`) using new `/machine/connect` and `/machine/disconnect` endpoints (default tiemout on idle is 8s)
+- Implemented new class library for remote management of Duets in standalone or SBC mode (DuetHttpClient)
+- Added new HTTP endpoint `/machine/noop` to keep HTTP sessions alive on demand
+- DCS uses proper return codes and saves the error reason on startup to /run/dsf/dcs.err which is provided to DWC if necessary
+
+Changed behaviour:
+- Web server only sends messages with HTTP target to web clients. Before this change only generic messages were output
+- Replies from macro files are output immediately as they are generated (like in standalone mode)
+- Codes starting macros do not collect the results from the sub-macro codes any more (like in standalone mode)
+- SPI link timing is not controlled by DCS any more, instead RRF does this (see also M576)
+- Filament management is now done exclusively by RRF
+- Removed deprecated `CodeResult` class from API in favour of `Message` class
+
+Bug fixes:
+- DWC launch script was not included in the source files
+- Even object heights were not correctly processed
+- M997 and M999 could show "Operation has been cancelled" rather than completing normally
+- When plugins were uninstalled and they were auto-started, they were not removed from the auto-start list
+- Update prompt did not display expansion board names
+- Absolute file paths without leading slash (e.g. `M98 P"0:macros/foo.g"` instead of `M98 P"0:/macros/foo.g"`) were not correctly processed by DSF
+- Variable names could not contain underscores
+- Under certain conditions paused prints could not be cancelled properly
+- Automatic expansion board updates did not wait for completion
+- `boards[].mcuTemp`, `boards[].v12`, and `boards[].vIn` were not nullable
+- Default firmware directory in the object model was wrong
+- JSON responses in subscriber patch mode were not necessarily live
+- `M505` did not lock the movement before changing the sys directory
+- Local variables were not deleted when their scope was released
+- M105 did not output a NL at the end of Marlin-compatible replies
+- DCS could complain about plugin services if they terminated during shutdown
+- `systemd` services for DuetPluginService did not wait for processes to start
+- Some expression values like DateTime, ULong, and Null were not supported by DSF
+- Web server took a few seconds to stop if a WebSocket client was connected
+- Noise on the TfrRdy pin could make DCS get out of sync with RRF after updating the firmware (only if `NoTerminateOnReset` was enabled)
+- DCS could send invalid collection values in patch mode
+- G-code filenames starting with digits (but not paths like 0:/gcodes/) could cause exceptions
+- If the first or last G1 Z parameter were an expression, the file info may not be parsed
+- On some setups the periodic updater task locked the object model for 1.5s causing print artifacts due to slow SPI communication
+- `M999` from a macro file could hang with DuetPiManagementPlugin enabled
+- Quoted characters were incorrectly treated in keyword arguments
+- Multiple filament usages from a single-line comment were not properly parsed
+- Error handling for file lists wasn't working as expected
+- Only up to 9 axes could be configured
+- Parameter letters were always converted to upper-case
+
 Version 3.3.0
 =============
 
