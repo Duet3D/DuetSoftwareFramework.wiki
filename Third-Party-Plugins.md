@@ -89,32 +89,32 @@ DSF 3.2 introduces the following set of permissions:
 
 | Permission name | Description |
 | --------------- | ----------- |
-| CommandExecution | Execute generic commands |
-| CodeInterceptionRead | Read codes from the G/M/T-code streams but do not modify them |
-| CodeInterceptionReadWrite | Read codes from the G/M/T-code streams and optionally modify them |
-| ManagePlugins | Install, load, unload, and uninstall plugins. Grants FS access to all third-party plugins too |
-| ManageUserSessions | Add or remove user sessions |
-| ObjectModelRead | Read from the object model |
-| ObjectModelReadWrite | Read from and write to the object model |
-| RegisterHttpEndpoints | Register HTTP endpoints via Duet Web Server |
-| ReadFilaments | Read from `0:/filaments` |
-| WriteFilaments | Write to `0:/filaments` |
-| ReadFirmware | Read from `0:/firmware` |
-| WriteFirmware | Write to `0:/firmware` |
-| ReadGCodes | Read from `0:/gcodes` |
-| WriteGCodes | Write to `0:/gcodes` |
-| ReadMacros | Read from `0:/macros` |
-| WriteMacros | Write to `0:/macros` |
-| ReadSystem | Read from `0:/sys` |
-| WriteSystem | Write to `0:/sys` |
-| ReadWeb | Read from `0:/www` |
-| WriteWeb | Write to `0:/www` |
-| FileSystemAccess | Read and write to all files |
-| LaunchProcesses | Launch new processes |
-| NetworkAccess | Stand-alone network access |
-| WebcamAccess | Access webcam devices |
-| GpioAccess | Access GPIO devices (`/dev/gpiochip*`) and SPI/I2C devices (`/dev/spidev*`, `/dev/i2c*`) |
-| SuperUser | Plugin runs as super-user (potentially dangerous, requires extra configuration steps) |
+| commandExecution | Execute generic commands |
+| codeInterceptionRead | Read codes from the G/M/T-code streams but do not modify them |
+| codeInterceptionReadWrite | Read codes from the G/M/T-code streams and optionally modify them |
+| managePlugins | Install, load, unload, and uninstall plugins. Grants FS access to all third-party plugins too |
+| manageUserSessions | Add or remove user sessions |
+| objectModelRead | Read from the object model |
+| objectModelReadWrite | Read from and write to the object model |
+| registerHttpEndpoints | Register HTTP endpoints via Duet Web Server |
+| readFilaments | Read from `0:/filaments` |
+| writeFilaments | Write to `0:/filaments` |
+| readFirmware | Read from `0:/firmware` |
+| writeFirmware | Write to `0:/firmware` |
+| readGCodes | Read from `0:/gcodes` |
+| writeGCodes | Write to `0:/gcodes` |
+| readMacros | Read from `0:/macros` |
+| writeMacros | Write to `0:/macros` |
+| readSystem | Read from `0:/sys` |
+| writeSystem | Write to `0:/sys` |
+| readWeb | Read from `0:/www` |
+| writeWeb | Write to `0:/www` |
+| fileSystemAccess | Read and write to all files |
+| launchProcesses | Launch new processes |
+| networkAccess | Stand-alone network access |
+| webcamAccess | Access webcam devices |
+| gpioAccess | Access GPIO devices (`/dev/gpiochip*`) and SPI/I2C devices (`/dev/spidev*`, `/dev/i2c*`) |
+| superUser | Plugin runs as super-user (potentially dangerous, requires extra configuration steps) |
 
 ### Required Permissions for each Command
 
