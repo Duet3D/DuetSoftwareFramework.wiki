@@ -6,6 +6,7 @@ Upgrade notes since version 3.3:
 - The default group of I²C device nodes has been changed to `gpio`. If you are using I²C from a non-root user, make sure that applications accessing it are part of the `gpio` group (e.g. via `sudo gpasswd -a <user> gpio`)
 - In order to access webcam devices, you must add the `dsf` user to the `video` group (`sudo gpasswd -a dsf video`) and reboot the SBC
 - When you upgrade the DuetPiManagementPlugin package from v3.4-b6 or older, you will see an error message due to a missing dependency of the old package being upgraded (`Error: An assembly specified in the application dependencies manifest (PluginManager.deps.json) was not found`). You can ignore this message, it should be fixed as soon as v3.4-rc1 or newer is installed.
+- It is recommended to disable the `rsyslog` service on DuetPi installations to prevent excessive growth of log files. To do this, run the following command in a Linux terminal: `sudo systemctl stop rsyslog && sudo systemctl disable rsyslog`
 
 New features:
 - Implemented new GPIO (includes I²C and SPI devices) and webcam permissions for third-party plugins
