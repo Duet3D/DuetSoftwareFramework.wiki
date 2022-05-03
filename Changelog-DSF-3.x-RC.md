@@ -1,3 +1,22 @@
+Version 3.4.1-rc1
+=================
+
+Compatible versions:
+- RepRapFirmware 3.4.1-rc1
+- DuetWebControl 3.4.1-rc1
+
+Changed behaviour:
+- Improved SPI protocol error handling
+- DCS outputs an info message when the connection is lost because of too little CPU time
+
+Bug fixes:
+- DSF user and AppArmor templates were missing permissions for webcam access on Debian Buster
+- Some object model values were not reactive in DuetAPI
+- Usage of the `custom` input shaper was not supported
+- `M112` and `M999` did not wait for potential firmware updates to finish first
+- Code files could be edited while they were being processed
+- DuetHttpClient did not set valid `X-Session-Key` when reconnecting to Duets in SBC mode
+
 Version 3.4-rc2
 ===============
 
