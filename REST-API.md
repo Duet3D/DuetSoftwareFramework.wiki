@@ -257,7 +257,7 @@ This does nothing if a plugin has already been started.
 Stop a plugin on the SBC. The body payload is the name of the plugin to stop.
 This does nothing if a plugin has already been stopped.
 
-- `204`: Plugin has been started
+- `204`: Plugin has been stopped
 - `403`: Forbidden (missing or invalid `X-Session-Key` header)
 - `500`: Generic error
 - `502`: Incompatible DCS version
