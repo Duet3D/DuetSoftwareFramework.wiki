@@ -55,7 +55,7 @@ _If password protection is enabled, make sure to pass the optional sessionKey pa
 WebSocket request for object model subscriptions. When a client connects, the web server registers a new HTTP user session in the object model.
 After that, the whole object model is sent from the web server to a client in JSON format. When the client has processed this response, it responds by sending `OK\n` (\n is NL) to acknowledge the receipt.
 When further object model changes are detected, the web server sends a JSON object (patch) representing the changes in the object model back to the client so that it can update the object model again.
-Note that these changes are only returned as a *partial* machine model which may not be confused with a *JSON Patch* as defined by proposed [RFC 6902](https://tools.ietf.org/html/rfc6902)).
+Note that these changes are only returned as a *partial* object model which may not be confused with a *JSON Patch* as defined by proposed [RFC 6902](https://tools.ietf.org/html/rfc6902)).
 To see this behaviour in action (except for the first full model transfer), check out the [ModelObserver](#ModelObserver).
 
 If the client does not receive an update for a while, it may send a `PING\n` message to the server. When the server receives this message, it responds with `PONG\n` at last after the time specified via `ObjectModelUpdateTimeout`.
@@ -65,11 +65,11 @@ If the query is no WebSocket, HTTP code `400` is returned. In case password prot
 
 # GET /machine/status
 
-Query the full machine model. The model is returned as a JSON object.
+Query the full object model. The model is returned as a JSON object.
 
 Returns one of these HTTP status codes:
 
-- `200`: Query OK, current machine model is returned as `application/json`
+- `200`: Query OK, current object model is returned as `application/json`
 - `403`: Forbidden (missing or invalid `X-Session-Key` header)
 - `500`: Generic error
 - `502`: Incompatible DCS version
