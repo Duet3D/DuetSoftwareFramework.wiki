@@ -61,7 +61,7 @@ To see this behaviour in action (except for the first full model transfer), chec
 If the client does not receive an update for a while, it may send a `PING\n` message to the server. When the server receives this message, it responds with `PONG\n` at last after the time specified via `ObjectModelUpdateTimeout`.
 Although the WebSocket server implements a server-side keep-alive interval, this mechanism is useful for clients to detect unexpected connection aborts (e.g. when the machine is suddenly powered off).
 
-If the query is no WebSocket, HTTP code `400` is returned. In case password protection is enabled and the session key is missing or invalid, HTTP code `403` is returned.
+If the query is no WebSocket request, HTTP code `400` is returned. In case password protection is enabled and the session key is missing or invalid, HTTP code `403` is returned.
 
 # GET /machine/status
 
