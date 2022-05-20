@@ -1,3 +1,22 @@
+Version 3.4.1-rc2
+=================
+
+Compatible versions:
+- RepRapFirmware 3.4.1-rc2
+- DuetWebControl 3.4.1-rc2
+
+New features:
+- Added OpenAPI definition for HTTP APIs
+
+Changed behaviour:
+- Main object model class is no longer sealed
+
+Bug fixes:
+- Improved logging in IPC backend to avoid unnecessary memory allocations
+- Rotary delta configurations set the wrong kinematics type in the object model
+- Added network.interfaces[].state in SBC mode
+- Sequential printing could provoke an exception in the layer update code (i.e. when the layer number went down)
+
 Version 3.4.1-rc1
 =================
 
