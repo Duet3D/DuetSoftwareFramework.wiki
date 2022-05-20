@@ -1,6 +1,8 @@
 DuetWebServer provides a RESTful API that is primarily targeted at Duet Web Control.
 In the following these endpoints are described. Note that these endpoints differ from those provided by RepRapFirmware's native network interface.
 
+*Note: Starting from v3.4.1 there are OpenAPI definition files for [SBC](https://github.com/Duet3D/DuetSoftwareFramework/blob/v3.4-dev/OpenAPI.yaml) and [standalone](https://github.com/Duet3D/RepRapFirmware/blob/v3-chrishamm/Developer-documentation/OpenAPI.yaml) mode. If you are using .NET, check out the [DuetHttpClient](https://www.nuget.org/packages/DuetHttpClient/) package.*
+
 # GET /machine/connect?password=\{password\}
 
 Establish a connection to the SBC and check the given password. The default password (in case none is set) is `reprap`. If no password is expected, the `password` key can be omitted.
