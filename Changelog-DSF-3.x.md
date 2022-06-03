@@ -1,6 +1,8 @@
 Version 3.4.1
 =============
 
+**If you are upgrading from a version older than 3.4.0, please read the upgrade notes for 3.4.0 as well.**
+
 New features:
 - Added OpenAPI definition for HTTP APIs
 
