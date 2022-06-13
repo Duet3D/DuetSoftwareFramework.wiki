@@ -3,6 +3,16 @@ Version 3.4.1
 
 **If you are upgrading from a version older than 3.4.0, please read the upgrade notes for 3.4.0 as well.**
 
+Upgrade notes:
+- The latest version of the DuetPi image comes with disabled WiFi power saving. There have been reports that power saving of the integrated WiFi adapter may cause problems with the SPI connection (see [here](https://forum.duet3d.com/post/280490) and [here](https://forum.duet3d.com/topic/25950/psa-disable-rpi-wifi-power-save)). So on upgrade it is recommended to disable it on DuetPi by running the following from a Linux shell (e.g. via SSH):
+```
+echo "# Disable power saving of the built-in WiFi adapter to avoid SPI connection problems" | sudo tee -a /etc/network/interfaces
+echo "allow-hotplug wlan0" | sudo tee -a /etc/network/interfaces
+echo "iface wlan0 inet manual" | sudo tee -a /etc/network/interfaces
+echo "post-up iw dev wlan0 set power_save off" | sudo tee -a /etc/network/interfaces
+sudo iw dev wlan0 set power_save off
+```
+
 New features:
 - Added OpenAPI definition for HTTP APIs
 
