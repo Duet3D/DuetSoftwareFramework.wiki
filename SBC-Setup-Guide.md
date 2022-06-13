@@ -214,6 +214,26 @@ The typical reason why DSF fails to start is because there is an SD card present
 
 **In SBC mode the SD card must not be present in the Duet. If it is, remove it and reset the board.**
 
+## SPI connection reset
+
+This issue may occur when the link between Duet and SBC is interrupted. Possible causes include:
+
+- Poor wiring between the boards (intermittent connections)
+- Inproper grounding
+- Cable too long
+- Cable picking up noise from adjacent electronic components
+
+### Disable WiFi Power Saving on the Raspberry Pi
+
+In addition to those reasons, there have been been reports that power saving of the integrated Raspberry Pi WiFi adapter may cause problems with the SPI connection (see [here](https://forum.duet3d.com/post/280490) and [here](https://forum.duet3d.com/topic/25950/psa-disable-rpi-wifi-power-save)). So unless you are using a recent DuetPi build (after 06/07/2022), it is recommended to disable it by running the following from a Linux shell (e.g. via SSH):
+```
+echo "# Disable power saving of the built-in WiFi adapter to avoid SPI connection problems" | sudo tee -a /etc/network/interfaces
+echo "allow-hotplug wlan0" | sudo tee -a /etc/network/interfaces
+echo "iface wlan0 inet manual" | sudo tee -a /etc/network/interfaces
+echo "post-up iw dev wlan0 set power_save off" | sudo tee -a /etc/network/interfaces
+sudo iw dev wlan0 set power_save off
+```
+
 ## Failed to connect to Duet (DCS not started)
 
 If you get this message, it means that the main service communicating with RepRapFirmware failed to start.
