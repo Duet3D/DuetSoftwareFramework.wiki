@@ -34,6 +34,7 @@ Every plugin must provide a `plugin.json` in the root of its ZIP bundle. It may 
   "version": "1.0.0",
   "license": "LGPL-3.0-or-later",
   "homepage": null,
+  "tags: ["demo"],
   "dwcVersion": "3.3.0-b2",
   "dwcDependencies": [],
   "sbcRequired": false,
