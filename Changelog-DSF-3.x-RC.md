@@ -1,3 +1,16 @@
+Version 3.4.2-rc1
+=================
+
+Compatible versions:
+- RepRapFirmware 3.4.2-rc1
+- DuetWebControl 3.4.2-rc1
+
+New features:
+- Added new "tags" string array to plugin manifest
+
+Bug fixes:
+- Made SPI error recovery on empty data more robust
+
 Version 3.4.1-rc2
 =================
 
