@@ -58,6 +58,8 @@ where unused attributes may be omitted. Values for `id`, `name`, and `author` mu
 
 `sbcPythonDependencies` has been introduced with DSF 3.4.
 
+See the [PluginManifest](https://duet3d.github.io/DuetSoftwareFramework/api/DuetAPI.ObjectModel.PluginManifest.html#properties) class documentation for further information about the provided fields.
+
 ### Version Dependencies
 
 In order to guarantee proper operation of your software components, it is mandatory to specify a version dependency per plugin component.
