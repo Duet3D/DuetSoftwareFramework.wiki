@@ -1,3 +1,16 @@
+Version 3.4.2-rc2
+=================
+
+Compatible versions:
+- RepRapFirmware 3.4.2-rc2
+- DuetWebControl 3.4.2-rc2
+
+Changed behaviour:
+- Job task flushes pending codes one last time on completion to allow for user-generated G-codes
+
+Bug fixes:
+- Codes from an intercepting connection were intercepted again by the same connection
+
 Version 3.4.2-rc1
 =================
 
