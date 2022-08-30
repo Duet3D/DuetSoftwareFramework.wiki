@@ -1,3 +1,17 @@
+Version 3.4.2-rc3
+=================
+
+Compatible versions:
+- RepRapFirmware 3.4.2-rc3
+- DuetWebControl 3.4.2-rc3
+
+New features:
+- Program from the `duettools` package now provide return codes and come with improved error handling
+
+Bug fixes:
+- `pip3` (Python 3) is now used for dependency installations instead of `pip` (Python 2.7)
+- Disposal of already closed code files could lead to unexpected exceptions
+
 Version 3.4.2-rc2
 =================
 
