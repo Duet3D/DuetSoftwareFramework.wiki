@@ -195,7 +195,7 @@ To get access to the latest and possibly experimental software components, it is
 This step is relatively trivial. Be aware that potential downgrades can involve more work.
 
 1. Change `stable` to `unstable` in `/etc/apt/sources.list.d/duet3d.list` (`sudo bash -c "echo 'deb https://pkg.duet3d.com/ unstable armv7' > /etc/apt/sources.list.d/duet3d.list"`)
-2. Run a system update (`sudo apt update && sudo apt upgrade`)
+2. Run a system update (`sudo apt update && sudo apt dist-upgrade`)
 3. The latest unstable packages should be installed
 
 ## Downgrading to stable packages
