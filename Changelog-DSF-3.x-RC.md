@@ -5,6 +5,9 @@ Compatible versions:
 - RepRapFirmware 3.4.2-rc3
 - DuetWebControl 3.4.2-rc3
 
+Upgrade notes:
+- Instead of the previous `apt upgrade` command it is now required to use `apt dist-upgrade`. Users of `unattended-upgrade` are not affected
+
 New features:
 - Program from the `duettools` package now provide return codes and come with improved error handling
 
