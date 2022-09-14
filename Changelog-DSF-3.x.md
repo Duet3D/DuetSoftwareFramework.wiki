@@ -11,12 +11,14 @@ New features:
 - Added new "tags" string array to plugin manifest
 
 Changed behaviour:
+- Tool applications use return codes and better error handling if DCS is not available
 - Job task flushes pending codes one last time on completion to allow for user-generated G-codes
 
 Bug fixes:
 - Custom HTTP endpoints could not be created from non-dsf users
 - Enum member for inches was wrong
 - When inches were configured, DCS could crash due to deserialization errors
+- Disposing closed file streams could lead to unexpected exceptions
 - `pip3` (Python 3) is now used for dependency installations instead of `pip` (Python 2.7) [due to changed dependencies `apt dist-upgrade` is required instead of `apt upgrade`]
 - Disposal of already closed code files could lead to unexpected exceptions
 - Codes from an intercepting connection were intercepted again by the same connection
