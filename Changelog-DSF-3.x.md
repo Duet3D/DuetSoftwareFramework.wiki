@@ -11,7 +11,6 @@ New features:
 - Added new "tags" string array to plugin manifest
 
 Changed behaviour:
-- Tool applications use return codes and better error handling if DCS is not available
 - Job task flushes pending codes one last time on completion to allow for user-generated G-codes
 
 Bug fixes:
