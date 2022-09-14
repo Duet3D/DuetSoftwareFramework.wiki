@@ -1,9 +1,7 @@
 Version 3.4.2
 =============
 
-Compatible versions:
-- RepRapFirmware 3.4.2
-- DuetWebControl 3.4.2
+**If you are upgrading from a version older than 3.4.0, please read the upgrade notes for 3.4.0 and 3.4.1 as well.**
 
 Upgrade notes:
 - Instead of the previous `apt upgrade` command it is now required to use `apt dist-upgrade`. Users of `unattended-upgrade` are not affected
@@ -16,7 +14,7 @@ Changed behaviour:
 - Job task flushes pending codes one last time on completion to allow for user-generated G-codes
 
 Bug fixes:
-- `pip3` (Python 3) is now used for dependency installations instead of `pip` (Python 2.7)
+- `pip3` (Python 3) is now used for dependency installations instead of `pip` (Python 2.7) [due to changed dependencies `apt dist-upgrade` is required instead of `apt upgrade`]
 - Disposal of already closed code files could lead to unexpected exceptions
 - Codes from an intercepting connection were intercepted again by the same connection
 - Made SPI error recovery on empty data more robust
