@@ -1,3 +1,16 @@
+Version 3.4.3
+=============
+
+**If you are upgrading from a version older than 3.4.0, please read the upgrade notes for 3.4.0 to 3.4.2 as well.**
+
+New features:
+- `M999 B-1 P"OFF"` may now be used to turn off the SBC on demand
+
+Bug fixes:
+- If a remote HTTP server was emulated, no Duet HTTP session could be established (only `DuetHttpClient` library)
+- When a string contained two successive single quotes, the following letter was always converted to lower-case
+- Minor corrections in the object model structure
+
 Version 3.4.2
 =============
 
