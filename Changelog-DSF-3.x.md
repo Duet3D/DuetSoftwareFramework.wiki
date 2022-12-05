@@ -1,3 +1,15 @@
+Version 3.4.5
+=============
+
+**If you are upgrading from a version older than 3.4.0, please read the upgrade notes for 3.4.0 to 3.4.4 as well.**
+
+New features:
+- .NET libraries are now compatible with .NET Standard 2.0 (hence also with .NET Framework 4.8)
+
+Bug fixes:
+- Fixed locale-dependent formatting when converting parsed G-codes back to text
+- Changed default .deb package compression from ZSTD to XZ to retain compatibility with older Debian releases
+
 Version 3.4.4
 =============
 
