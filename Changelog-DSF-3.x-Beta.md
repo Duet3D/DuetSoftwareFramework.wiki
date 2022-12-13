@@ -1,3 +1,20 @@
+Version 3.5-b1
+==============
+
+Upgrade notes:
+- You MUST be on RepRapFirmare 3.5-b1 in order to process jobs. It will NOT work with 3.4.5 or older!
+- The `scanner` key has been removed from the object model. It is no longer supported
+
+New features:
+- Executing codes do not need an individual task any more, instead they are now handled by a new pipeline architecture
+- Added support for two file channels, new message box types, and many other improvements made in RRF
+- Rewrote much of the meta G-code expression pre-parser and added ability to define custom functions (not yet available via API)
+- Added `rr_` compatibility layer to DuetWebServer (HTTP calls in standalone mode)
+
+Bug fixes:
+- Code parser could terminate strings too early
+- Fixed issue when parsing the end of a file where a multi-byte character could introduce position offsets leading to errors
+
 Version 3.4-b7
 ==============
 
