@@ -3,7 +3,7 @@ Version 3.5.0-beta.2 (in preparation)
 
 New features:
 - Added support for custom array variables and for assigning individual items
-- `echo` can be used to append contents to a file without `NL` (aka `echo >>>"file" "data")
+- `echo` can be used to append contents to a file without `NL` (aka `echo >>>"file" "data"`)
 
 Changed behaviour:
 - Code parser is much more sensitive to invalid code parameters
