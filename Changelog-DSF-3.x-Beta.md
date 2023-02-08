@@ -1,4 +1,4 @@
-Version 3.5.0-beta.2 (in preparation)
+Version 3.5.0-beta.2
 ====================
 
 New features:
