@@ -19,7 +19,7 @@ API changes:
 - ObjectModel patch API commands only work in non-SPI mode
 
 Bug fixes:
-- Fixed support for M0/M1/M1 as well as underscores in variable names
+- Fixed support for M0/M1/M2 as well as underscores in variable names
 - Added work-around for non-conform rr_upload requests with invalid content type
 - Fixed type of `tools[].feedForward` and corrected default `sensors.probes[].travelSpeed` value
 - Fixed support for `update.sh` in update packages (`dsf-update.zip` which requires `RootPluginSupport`)
