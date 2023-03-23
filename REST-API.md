@@ -132,9 +132,10 @@ Returns one of these HTTP status codes:
 - `502`: Incompatible DCS version
 - `503`: DCS is unavailable
 
-# DELETE /machine/file/\{filename\}
+# DELETE /machine/file/\{filename\}(?recursive={true/false})
 
 Delete a file or directory. The file path is translated to a physical file path.
+Version 3.5b3 and newer support the optional `recursive` parameter to recursively delete a directory (must be either `true` or `false`, defaults to `false`)
 
 Returns one of these HTTP status codes:
 
