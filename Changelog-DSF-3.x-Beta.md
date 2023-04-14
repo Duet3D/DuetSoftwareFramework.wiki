@@ -4,6 +4,7 @@ Version 3.5.0-beta.3 (in preparation)
 New features:
 - Added `recursive` parameter to HTTP file/directory delete request
 - Added recursive delete functionality for RRF delete requests
+- Added support for `M472` (delete file or directory)
 
 Changed behaviour:
 - Removed obsolete `move.workspaceNumber` field
@@ -12,6 +13,7 @@ Bug fixes:
 - Fixed parameter parsing for values consisting of special number formats
 - Fixed event log support via `M929`
 - `ok` was not output after DSF error messages potentially upsetting Repetier Server
+- Sometimes code pipeline elements could be marked busy incorrectly leading to potential deadlocks
 
 Version 3.5.0-beta.2
 ====================
