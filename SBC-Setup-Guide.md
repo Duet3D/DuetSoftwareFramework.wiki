@@ -348,6 +348,9 @@ This can be done by changing `LogLevel` in `/opt/dsf/conf/config.json` from `inf
 Once this change has been made, restart the DCS service to apply it (`sudo systemctl restart duetcontrolserver`).
 After that you can follow potential debug messages in a terminal by running `journalctl -u duetcontrolserver -f`.
 
+If you want to share a log of the events from today, the command `journalctl -u duetcontrolserver --no-pager --since today` may be useful.
+This command dumps the log content directly to the console so it can be easily copied from your terminal and pasted in a text file.
+
 ## Further troubleshooting
 
 If none of the described steps helped, please open a new thread on the [forum](https://forum.duet3d.com).
