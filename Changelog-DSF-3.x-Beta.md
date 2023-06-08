@@ -1,3 +1,30 @@
+Version 3.5.0-beta.4 (in preparation)
+====================
+
+New features:
+- Added new pip install script that also checks for built-in modules (thanks stuartofmt)
+- Added support for standalone mode HTTP session keys to DuetHttpClient library
+- SSID is now reported in network.interfaces[] if applicable
+- Added new HTTP endpoint /machine/model as an alternative to /machine/status
+
+Changed behaviour:
+- Introduced new "sbc" root key in favour of deprecated state.dsf... properties
+- Removed httpEndpoints root key in favour of sbc?.dsf.httpEndpoints
+- Open message boxes are automatically closed in the DSF OM when the controller is disconnected
+
+Bug fixes:
+- Fixed potential deadlock caused by code interceptors
+- G2/G3 may be repeated as well like G0/G1 in Fanuc mode
+- Fixed removal of plugin www files on upgrade/uninstall
+- M550 did not update /etc/hosts causing potential problems if no network interface was active
+- SBC values in variable indices were not substituted in set command
+- Line numbers could be off when handling exceptions from codes
+- Fixed issue where missing DNS servers could crash DCS
+- Fixed file enumeration in DuetPiManagementPlugin plugin manifest
+- Race condition could lead to macro filestream being disposed twice causing potential crash of DCS
+- Added missing variable declaration to DSF build script
+- Fixed expression queries of plugin values
+
 Version 3.5.0-beta.3
 ====================
 
