@@ -1,3 +1,34 @@
+Version 3.4.6-rc.1
+==================
+
+Compatible versions:
+- RepRapFirmware 3.4.6-rc1
+- DuetWebControl 3.4.6-rc1
+
+Changed behaviour:
+- Message boxes are closed automatically upon SPI disconnect
+
+New features:
+- Added missing InvalidateChannel call to API client
+- G2/G3 may be repeated as well like G0/G1 (FANUC-style)
+- Added new HTTP endpoint /machine/model as an alternative to /machine/status
+
+Bug fixes:
+- Fixed reverse parsing when dealing with UTF8 CPs
+- Backported potential code parser fix from v3.5
+- SPI interface was not invalidated when the connection could be established again after a timeout
+- Fixed update.sh handling in system pkg installs
+- Added different stat implementation to make DSF work with newer kernels
+- Fixed M552 S1 P parameter (SSID)
+- Fixed Marlin emulation for meta expressions
+- Priority codes didn't prefer originally requested channel
+- Moved flush in job task to fix potential deadlock
+- Fixed removal of plugin www files
+- M550 did not update /etc/hosts
+- Fixed issue where missing DNS servers could crash DCS
+- Fixed plugin files field in the DuetPiManagementPlugin manifest
+- Fixed meta expression queries of plugin values
+
 Version 3.4.2-rc3
 =================
 
