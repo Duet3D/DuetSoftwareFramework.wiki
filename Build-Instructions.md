@@ -60,7 +60,7 @@ if %errorlevel% neq 0 exit /b %errorlevel%
 echo Stopping services...
 ssh root@%~1% "systemctl stop duetcontrolserver duetwebserver"
 
-"C:\Program Files\Git\usr\bin\rsync.exe" -e "'C:\Program Files\Git\usr\bin\ssh.exe'" -ruv "./bin/Debug/net6.0/linux-arm/publish/" root@%~1%:/opt/dsf/bin/
+"C:\Program Files\Git\usr\bin\rsync.exe" -e "'C:\Program Files\Git\usr\bin\ssh.exe'" -ruv "./bin/Debug/net6.0/linux-arm/" root@%~1%:/opt/dsf/bin/
 
 echo Starting services...
 ssh root@%~1% "systemctl start duetcontrolserver duetwebserver duetpluginservice duetpluginservice-root"
