@@ -6,22 +6,26 @@ If you wish to make changes to the existing software and to test it, you need to
 In order to deploy program files on the remote system, you need to set up SSH access first.
 To simplify the setup process, the SBC running DSF is changed to have a passwordless root login. Note that this is a potential security hazard in unprotected (public) networks; if you are operating a machine in such a scenario, consider using another passwordless login method (e.g. private SSH certificate file) instead.
 
-## Erasing the root password
+## Delete the root password
 
-Run `sudo passwd -e root` on the remote system to erase the root password.
+Run `sudo passwd -d root` on the remote system to delete the root password.
 
 ## Permitting root logins via SSH without password
 
-Open `/etc/ssh/sshd_config` with an editor of your choice, look for the line
+Open `/etc/ssh/sshd_config` with an editor of your choice, look for the lines
 
 ```
 #PermitRootLogin prohibit-password
+...
+#PermitEmptyPasswords no
 ```
 
 and replace it with
 
 ```
 PermitRootLogin yes
+...
+PermitEmptyPasswords yes
 ```
 
 Once done, restart the SSH daemon and change the root password to e.g. `raspberry`:
