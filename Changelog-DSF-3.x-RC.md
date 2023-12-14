@@ -1,3 +1,30 @@
+Version 3.5.0-rc.2 (changes since 3.5.0-rc.1)
+==================
+
+Compatible versions:
+- RepRapFirmware 3.5.0-rc.2
+- DuetWebControl 3.5.0-rc.2
+
+Changed behaviour:
+- If DCS fails to start, there is now a delay of 5 seconds between restart attempts
+- Index web file served from the web server is never cached and must be revalidated by the web browser on reload
+
+New features:
+- Prepared Debian Bookworm support in the DWC launch script
+- WiFi country may now be reported and updated using DuetPiManagementPlugin
+- Added new SBC option for plugins to auto-restart them in case of unexpected crashes
+- Added new object model fields introduced by RepRapFirmware
+- When files are uploaded, they are uploaded to a ".part" file before they are moved into place
+
+Bug fixes:
+- Even number values containing dots were interpreted as integers and not as floats
+- Fixed handling of non-ASCII characters in G-code parser
+- Better enforce maximum length of arguments for meta G-code keywords
+- Invalid enum values (in particular filament monitor types) could crash DCS
+- Fixed IPC command to evaluate custom expressions
+- Obsolete object model fields were not queried
+- When custom endpoints attempted to return a status code, DWS incorrectly tried to write a body response as well
+
 Version 3.5.0-rc.1 (changes since 3.5.0-beta.4)
 ==================
 
