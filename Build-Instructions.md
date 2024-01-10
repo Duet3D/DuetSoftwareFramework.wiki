@@ -8,7 +8,7 @@ To simplify the setup process, the SBC running DSF is changed to have a password
 
 ## Delete root password
 
-Run `sudo passwd -d root` on the remote system to delete the root password.
+Run `sudo passwd -d root` on the remote system to delete the root password. You may need to change `nullok_secure` to `nullok` in `/etc/pam.d/common-auth` as well in order to permit passwordless root logins over SSH. Note that this can be a security hazard, so use with care.
 
 ## Permitting root logins via SSH without password
 
