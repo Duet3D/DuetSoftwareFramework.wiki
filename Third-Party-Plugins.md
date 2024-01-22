@@ -1,3 +1,4 @@
+## Introduction
 Starting from DSF/DWC v3.3, third-party plugins are officially supported. In general, plugins may consist of three different components:
 
 - DWC components
@@ -5,6 +6,17 @@ Starting from DSF/DWC v3.3, third-party plugins are officially supported. In gen
 - SD files
 
 Since Duets may operate in standalone mode, too, SBC components can be either optional or mandatory.
+
+### DWC plugin development
+
+A guide for DWC plugin development is here:
+https://github.com/Duet3D/DuetWebControl/wiki/Third-Party-Plugins
+
+
+## Duet3D plugin repository
+
+For additional information on how to submit your plugin for hosting in the Duet3D plugin repository please see here:
+https://plugins.duet3d.com/guide/submission.html
 
 ## ZIP File Structure
 
