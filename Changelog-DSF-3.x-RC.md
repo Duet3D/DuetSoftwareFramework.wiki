@@ -1,3 +1,24 @@
+Version 3.5.0-rc.3 (changes since 3.5.0-rc.2)
+==================
+
+Compatible versions:
+- RepRapFirmware 3.5.0-rc.3
+- DuetWebControl 3.5.0-rc.3
+
+New features:
+- Added support for NetworkManager so that network M-codes can be used on Debian Bookworm
+- `M997 S2` can be used to update the system via `apt update`/`unattended-upgrades` on the latest DuetPi version (requires Debian Bookworm)
+- `M997 S2 V"<version>"` can be used to install another DSF version (includes automatic update to corresponding RRF version) on DuetPi
+- `M997 S2 F"unstable"` or `M997 S2 F"stable"` can be used to configure the package feed on DuetPi
+
+Bug fixes:
+- `M929` always required a log filename (affected only v3.5)
+- `echo` could be executed on inactive channels (e.g. File2)
+- `M122` could throw an exception if there were remaining codes in the `Executed` code pipeline handler
+- Job file processor didn't synchronize OM right after the print started, potentially starting with an invalid `inputs[].active` state
+- Identical expression requests yielded the same result if requested on two different code channels
+- Fixed AppArmor webcam profile to support Spyglass
+
 Version 3.5.0-rc.2 (changes since 3.5.0-rc.1)
 ==================
 
