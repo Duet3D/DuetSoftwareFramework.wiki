@@ -8,6 +8,7 @@ Compatible versions:
 API changes:
 - Introduced new code interceptor option to auto-expand expression parameters for filtered codes (defaults to true)
 - Added new sbcConfigFiles field to plugin manifest. These files are not overwritten on upgrade
+- Nested plugin data values can be queried in expressions (e.g. `echo plugins.foobar.data.myObj.myProp`)
 
 Changed behaviour:
 - If a file is supposed to use two file readers, it must be forked via `M606 S1`
