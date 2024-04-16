@@ -1,3 +1,70 @@
+Version 3.5.0 (in preparation)
+=============
+
+Compatible versions:
+- RepRapFirmware 3.5.0
+- DuetWebControl 3.5.0
+
+API changes:
+- Introduced new code interceptor option to auto-expand expression parameters for filtered codes (defaults to true)
+- Added new sbcConfigFiles field to plugin manifest. These files are not overwritten on upgrade
+- Nested plugin data values can be queried in expressions (e.g. `echo plugins.foobar.data.myObj.myProp`)
+
+Changed behaviour:
+- If a file is supposed to use two file readers, it must be forked via `M606 S1`
+- `result` variable is no longer maintained by DSF
+- If DCS fails to start, there is now a delay of 5 seconds between restart attempts
+- Index web file served from the web server is never cached and must be revalidated by the web browser on reload
+- If a RRF plugin contains `daemon.g`, it is renamed to `daemon.g.bak` on upgrade
+- Moved `userSessions` root key to new `sbc` key
+- `M552 S1` unblocks WiFi automatically using `rfkill`
+
+New features:
+- Object model and M122 report if 64-bit DCS build is used
+- Added support for WiFi scanning (M587.1/M587.2)
+- Added support for NetworkManager so that network M-codes can be used on Debian Bookworm
+- `M997 S2` can be used to update the system via `apt update`/`unattended-upgrades` on the latest DuetPi version (requires Debian Bookworm)
+- `M997 S2 V"<version>"` can be used to install another DSF version (includes automatic update to corresponding RRF version) on DuetPi
+- `M997 S2 F"unstable"` or `M997 S2 F"stable"` can be used to configure the package feed on DuetPi
+- Prepared Debian Bookworm support in the DWC launch script
+- WiFi country may now be reported and updated using DuetPiManagementPlugin
+- Added new SBC option for plugins to auto-restart them in case of unexpected crashes
+- Added new object model fields introduced by RepRapFirmware
+- When files are uploaded, they are uploaded to a ".part" file before they are moved into place
+- Added `fileread` and single-char support using apostrophes like in RRF
+- Added auto flush option to code interceptor API. This is preferred to avoid race conditions under certain circumstances
+
+Bug fixes:
+- DCS could not determine if a network adapter uses DHCP or a static IPv4 address
+- DPS no longer redirects stdio/stderr to DPS logger unless requested (systemd takes care of that anyway)
+- Fixed file handling with boards that only provide a single file channel
+- `move.axes` can be queried sequentially to support up to 30 configured axes
+- Changed documentation generator to include `<see cref="...">` statements
+- `'g` parameters were not correctly parsed
+- Added and tested new axis letters to code parser
+- Fixed type of `move.segmentation.segmentsPerSec`
+- If a connection intercepting a code sent a code to another channel, that code was incorrectly assigned the same macro file (if any)
+- `M929` always required a log filename (affected only v3.5)
+- `echo` could be executed on inactive channels (e.g. File2)
+- `M122` could throw an exception if there were remaining codes in the `Executed` code pipeline handler
+- Job file processor didn't synchronize OM right after the print started, potentially starting with an invalid `inputs[].active` state
+- Identical expression requests yielded the same result if requested on two different code channels
+- Fixed AppArmor webcam profile to support Spyglass
+- Even number values containing dots were interpreted as integers and not as floats
+- Fixed handling of non-ASCII characters in G-code parser
+- Better enforce maximum length of arguments for meta G-code keywords
+- Invalid enum values (in particular filament monitor types) could crash DCS
+- Fixed IPC command to evaluate custom expressions
+- Obsolete object model fields were not queried
+- When custom endpoints attempted to return a status code, DWS incorrectly tried to write a body response as well
+- Fixed `M30` support
+- Fixed default DateTime format in the object model
+- WebSocket session key wasn't optional if no password set
+- Corrected type of direct display screen instances in the OM definition
+- Start-up errors were incorrectly set after booting
+- Adjusted AppArmor permissions for webcam access on Debian Bullseye
+- New DSF implementation of `exists()` function did not work with local/parameter variables
+
 Version 3.4.6
 =============
 
