@@ -5,10 +5,21 @@ Compatible versions:
 - RepRapFirmware 3.5.0
 - DuetWebControl 3.5.0
 
+Upgrade notes:
+- You MUST be on RepRapFirmare 3.5-b1 in order to process jobs. It will NOT work with 3.4.x or older!
+
 API changes:
 - Introduced new code interceptor option to auto-expand expression parameters for filtered codes (defaults to true)
 - Added new sbcConfigFiles field to plugin manifest. These files are not overwritten on upgrade
 - Nested plugin data values can be queried in expressions (e.g. `echo plugins.foobar.data.myObj.myProp`)
+- Added `recursive` parameter to HTTP file/directory delete request
+- Added recursive delete functionality for RRF delete requests
+- Flush IPC command can be optionally used to synchronize both file streams
+- Enabled `Nullable` type checks throughout DSF projects
+- Added support for `null` parameter values (e.g. `X` in `G28 X`)
+- Consolidated API exception classes in DuetAPI library
+- Changed async code parser to use `Stream` type instead of `StreamReader`
+- The `scanner` key has been removed from the object model. It is no longer supported
 
 Changed behaviour:
 - If a file is supposed to use two file readers, it must be forked via `M606 S1`
@@ -18,6 +29,13 @@ Changed behaviour:
 - If a RRF plugin contains `daemon.g`, it is renamed to `daemon.g.bak` on upgrade
 - Moved `userSessions` root key to new `sbc` key
 - `M552 S1` unblocks WiFi automatically using `rfkill`
+- Introduced new "sbc" root key in favour of deprecated state.dsf... properties
+- Removed httpEndpoints root key in favour of sbc?.dsf.httpEndpoints
+- Open message boxes are automatically closed in the DSF OM when the controller is disconnected
+- Removed obsolete `move.workspaceNumber` field
+- Code parser is much more sensitive to invalid code parameters
+- Error messages from macros/job files are more condensed to get closer to messages from RRF
+- When a code cannot be read (i.e. code input is interrupted), the file is aborted immediately
 
 New features:
 - Object model and M122 report if 64-bit DCS build is used
@@ -33,6 +51,17 @@ New features:
 - When files are uploaded, they are uploaded to a ".part" file before they are moved into place
 - Added `fileread` and single-char support using apostrophes like in RRF
 - Added auto flush option to code interceptor API. This is preferred to avoid race conditions under certain circumstances
+- Added new pip install script that also checks for built-in modules (thanks stuartofmt)
+- Added support for standalone mode HTTP session keys to DuetHttpClient library
+- SSID is now reported in network.interfaces[] if applicable
+- Added new HTTP endpoint /machine/model as an alternative to /machine/status
+- Added support for `M472` (delete file or directory)
+- Added support for custom array variables and for assigning individual items
+- `echo` can be used to append contents to a file without `NL` (aka `echo >>>"file" "data"`)
+- Executing codes do not need an individual task any more, instead they are now handled by a new pipeline architecture
+- Added support for two file channels, new message box types, and many other improvements made in RRF
+- Rewrote much of the meta G-code expression pre-parser and added ability to define custom functions (not yet available via API)
+- Added `rr_` compatibility layer to DuetWebServer (HTTP calls in standalone mode)
 
 Bug fixes:
 - DCS could not determine if a network adapter uses DHCP or a static IPv4 address
@@ -64,6 +93,31 @@ Bug fixes:
 - Start-up errors were incorrectly set after booting
 - Adjusted AppArmor permissions for webcam access on Debian Bullseye
 - New DSF implementation of `exists()` function did not work with local/parameter variables
+- Fixed potential deadlock caused by code interceptors
+- G2/G3 may be repeated as well like G0/G1 in Fanuc mode
+- Fixed removal of plugin www files on upgrade/uninstall
+- M550 did not update /etc/hosts causing potential problems if no network interface was active
+- SBC values in variable indices were not substituted in set command
+- Line numbers could be off when handling exceptions from codes
+- Fixed issue where missing DNS servers could crash DCS
+- Fixed file enumeration in DuetPiManagementPlugin plugin manifest
+- Race condition could lead to macro filestream being disposed twice causing potential crash of DCS
+- Added missing variable declaration to DSF build script
+- Fixed expression queries of plugin values
+- Fixed parameter parsing for values consisting of special number formats
+- Fixed event log support via `M929`
+- `ok` was not output after DSF error messages potentially upsetting Repetier Server
+- Sometimes code pipeline elements could be marked busy incorrectly leading to potential deadlocks
+- Fixed support for M0/M1/M2 as well as underscores in variable names
+- Added work-around for non-conform rr_upload requests with invalid content type
+- Fixed type of `tools[].feedForward` and corrected default `sensors.probes[].travelSpeed` value
+- Fixed support for `update.sh` in update packages (`dsf-update.zip` which requires `RootPluginSupport`)
+- Updated `stat` import to add support for recent kernels (thanks Loïc)
+- Removed obsolete OM assignment from Job processor
+- When a too long code was attempted to be serialized, DCS crashed
+- Fixed DateTime encoding
+- Code parser could terminate strings too early
+- Fixed issue when parsing the end of a file where a multi-byte character could introduce position offsets leading to errors
 
 Version 3.4.6
 =============
