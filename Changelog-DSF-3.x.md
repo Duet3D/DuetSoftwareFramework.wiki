@@ -1,7 +1,10 @@
 Version 3.5.1 (changes since 3.5.0)
 =============
 
-There were no changes in this release. If you are upgrading from v3.4 or older, please read the next section.
+There were no significant changes in this release. If you are upgrading from v3.4 or older, please read the next section.
+
+Changed behaviour:
+- Macro start/end events are logged as debug instead of info messages if they originate from the daemon input channel
 
 Version 3.5.0 (changes since 3.4.6)
 =============
