@@ -1,4 +1,4 @@
-Version 3.5.1 (changes since 3.5.1)
+Version 3.5.1 (changes since 3.5.0)
 =============
 
 There were no changes in this release. If you are upgrading from v3.4 or older, please read the next section.
