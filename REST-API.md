@@ -119,10 +119,12 @@ Returns one of these HTTP status codes:
 - `502`: Incompatible DCS version
 - `503`: DCS is unavailable
 
-# GET /machine/fileinfo/\{filename\}
+# GET /machine/fileinfo/\{filename\}?readThumbnailContent=\{true/false\}
 
 Parse a given G-code file and return information about this job file as a JSON object.
 See [API Documentation](https://duet3d.github.io/DuetSoftwareFramework/api/DuetAPI.Machine.ParsedFileInfo.html) for further information about the object returned.
+
+By default, no thumbnail data is returned. Set `readThumbnailContent` to `true` if you need that.
 
 Returns one of these HTTP status codes:
 
