@@ -1,3 +1,22 @@
+Version 3.5.2-rc.1 (changes since 3.5.1)
+==================
+
+Compatible versions:
+- RepRapFirmware 3.5.2-rc.1
+- DuetWebControl 3.5.2-rc.1
+
+Changed behaviour:
+- DCS program memory cannot be moved to swap
+
+New features:
+- Added proxy support to custom HTTP endpoints
+
+Bug fixes:
+- Plugin config files were incorrectly deleted on upgrade
+- Fixed M554 (set gateway/DNS server)
+- Fixed code param conversion error with expressions (code.TryGet* methods)
+- Some HTTP endpoints were using wrong JSON serializer options
+
 Version 3.5.0-rc.4 (changes since 3.5.0-rc.3)
 ==================
 
