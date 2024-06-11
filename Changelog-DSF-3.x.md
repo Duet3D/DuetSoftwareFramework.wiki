@@ -1,3 +1,20 @@
+Version 3.5.2 (changes since 3.5.1)
+=============
+
+Changed behaviour:
+- `M409 K"network"` and `M409 K"volumes"` are now handled by DSF and DCS increments the corresponding RRF sequence numbers when necessary
+- DCS service may no longer be moved to swap memory
+
+New features:
+- Added proxy support to custom HTTP endpoints
+
+Bug fixes:
+- `M21 Pnnn` could output an error when PanelDue requested an existing mount point to be mounted again
+- Some emulated `rr_` replies did not use the default DSF JSON serializer settings
+- Fixed code param conversion error with expressions
+- Plugin config files could be deleted on upgrade
+- `M554` was not working as intended
+
 Version 3.5.1 (changes since 3.5.0)
 =============
 
