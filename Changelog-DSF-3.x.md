@@ -1,6 +1,10 @@
 Version 3.5.2 (changes since 3.5.1)
 =============
 
+Compatible versions:
+- RepRapFirmware 3.5.2
+- DuetWebControl 3.5.2
+
 Changed behaviour:
 - `M409 K"network"` and `M409 K"volumes"` are now handled by DSF and DCS increments the corresponding RRF sequence numbers when necessary
 - DCS service may no longer be moved to swap memory
