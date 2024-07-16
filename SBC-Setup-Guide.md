@@ -55,17 +55,21 @@ The following package feeds are available:
 | Type | Architecture | URL | Debian sources.list.d file |
 | ---- | ------------ | --- | ---------------------------|
 | stable | armv7 | http://pkg.duet3d.com/dists/stable/armv7/binary-armhf/ | deb https://pkg.duet3d.com/ stable armv7 |
-| stable-3.4 | armv7 | http://pkg.duet3d.com/dists/stable/armv7/binary-armhf/ | deb https://pkg.duet3d.com/ stable-3.4 armv7 |
-| stable-3.5 | armv7 | http://pkg.duet3d.com/dists/stable/armv7/binary-armhf/ | deb https://pkg.duet3d.com/ stable-3.5 armv7 |
+| stable-3.4 | armv7 | http://pkg.duet3d.com/dists/stable-3.4/armv7/binary-armhf/ | deb https://pkg.duet3d.com/ stable-3.4 armv7 |
+| stable-3.5 | armv7 | http://pkg.duet3d.com/dists/stable-3.5/armv7/binary-armhf/ | deb https://pkg.duet3d.com/ stable-3.5 armv7 |
+| stable-3.6 | armv7 | http://pkg.duet3d.com/dists/stable-3.6/armv7/binary-armhf/ | deb https://pkg.duet3d.com/ stable-3.6 armv7 |
 | stable | aarch64 | http://pkg.duet3d.com/dists/stable/armv7/binary-arm64/ | deb https://pkg.duet3d.com/ stable armv7 |
-| stable-3.4 | aarch64 | http://pkg.duet3d.com/dists/stable/armv7/binary-arm64/ | deb https://pkg.duet3d.com/ stable-3.4 armv7 |
-| stable-3.5 | aarch64 | http://pkg.duet3d.com/dists/stable/armv7/binary-arm64/ | deb https://pkg.duet3d.com/ stable-3.5 armv7 |
+| stable-3.4 | aarch64 | http://pkg.duet3d.com/dists/stable-3.4/armv7/binary-arm64/ | deb https://pkg.duet3d.com/ stable-3.4 armv7 |
+| stable-3.5 | aarch64 | http://pkg.duet3d.com/dists/stable-3.5/armv7/binary-arm64/ | deb https://pkg.duet3d.com/ stable-3.5 armv7 |
+| stable-3.6 | aarch64 | http://pkg.duet3d.com/dists/stable-3.6/armv7/binary-arm64/ | deb https://pkg.duet3d.com/ stable-3.6 armv7 |
 | unstable | armv7 | http://pkg.duet3d.com/dists/unstable/armv7/binary-armhf/ | deb https://pkg.duet3d.com/ unstable armv7 |
-| unstable-3.4 | armv7 | http://pkg.duet3d.com/dists/unstable/armv7/binary-armhf/ | deb https://pkg.duet3d.com/ unstable-3.4 armv7 |
-| unstable-3.5 | armv7 | http://pkg.duet3d.com/dists/unstable/armv7/binary-armhf/ | deb https://pkg.duet3d.com/ unstable-3.5 armv7 |
+| unstable-3.4 | armv7 | http://pkg.duet3d.com/dists/unstable-3.4/armv7/binary-armhf/ | deb https://pkg.duet3d.com/ unstable-3.4 armv7 |
+| unstable-3.5 | armv7 | http://pkg.duet3d.com/dists/unstable-3.5/armv7/binary-armhf/ | deb https://pkg.duet3d.com/ unstable-3.5 armv7 |
+| unstable-3.6 | armv7 | http://pkg.duet3d.com/dists/unstable-3.6/armv7/binary-armhf/ | deb https://pkg.duet3d.com/ unstable-3.6 armv7 |
 | unstable | aarch64 | http://pkg.duet3d.com/dists/unstable/armv7/binary-arm64/ | deb https://pkg.duet3d.com/ unstable armv7 |
-| unstable-3.4 | aarch64 | http://pkg.duet3d.com/dists/unstable/armv7/binary-arm64/ | deb https://pkg.duet3d.com/ unstable-3.4 armv7 |
-| unstable-3.5 | aarch64 | http://pkg.duet3d.com/dists/unstable/armv7/binary-arm64/ | deb https://pkg.duet3d.com/ unstable-3.5 armv7 |
+| unstable-3.4 | aarch64 | http://pkg.duet3d.com/dists/unstable-3.4/armv7/binary-arm64/ | deb https://pkg.duet3d.com/ unstable-3.4 armv7 |
+| unstable-3.5 | aarch64 | http://pkg.duet3d.com/dists/unstable-3.5/armv7/binary-arm64/ | deb https://pkg.duet3d.com/ unstable-3.5 armv7 |
+| unstable-3.5 | aarch64 | http://pkg.duet3d.com/dists/unstable-3.6/armv7/binary-arm64/ | deb https://pkg.duet3d.com/ unstable-3.6 armv7 |
 
 The stable feed is suitable for production whereas Duet3D encourages users to give the unstable feed a try. It contains new and experimental features that need to be tested.
 
