@@ -1,3 +1,20 @@
+Version 3.5.3-rc.1 (changes since 3.5.2)
+==================
+
+Compatible versions:
+- RepRapFirmware 3.5.3-rc.1
+- DuetWebControl 3.5.3-rc.1
+
+API changes:
+- Deprecated patch creation methods in the main object model class
+- Deprecated current `PatchObjectModel` and `SetPluginData` calls in favour of new overload
+
+Bug fixes:
+- Added workaround to address Chromium singleton lock in the launch script
+- Fixed potential deadlock when deleting variables
+- Cancelled codes could invalidate the last known file position (pausing via M226)
+- `state.thisActive` was not nullable
+
 Version 3.5.2-rc.1 (changes since 3.5.1)
 ==================
 
