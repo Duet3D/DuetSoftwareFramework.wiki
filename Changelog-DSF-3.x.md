@@ -9,6 +9,9 @@ API changes:
 - Deprecated several methods due to upcoming changes in v3.6
 - Added new preferred overloads for `SetPluginData` and `PatchObjectModel`
 
+New features:
+- `M905 A` parameter may be used to specify if the date and time shall be set via NTP
+
 Bug fixes:
 - Results from cancelled evaluation requests could be output
 - Only resumable macros were aborted by DSF when a pause event was processed
