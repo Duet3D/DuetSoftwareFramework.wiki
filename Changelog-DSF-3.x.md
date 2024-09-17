@@ -1,3 +1,26 @@
+Version 3.5.3 (changes since 3.5.2)
+=============
+
+Compatible versions:
+- RepRapFirmware 3.5.3
+- DuetWebControl 3.5.3
+
+API changes:
+- Deprecated several methods due to upcoming changes in v3.6
+- Added new preferred overloads for `SetPluginData` and `PatchObjectModel`
+
+Bug fixes:
+- Results from cancelled evaluation requests could be output
+- Only resumable macros were aborted by DSF when a pause event was processed
+- Fixed type of sensors.filamentMonitors[].calibrated
+- Invoke internal "increment" codes asynchronously to fix spurious deadlocks
+- `M905` wasn't working any more due to missing permissions
+- Fixed support for SSIDs with spaces
+- Type of `state.thisActive` wasn't nullable
+- Fixed support for `M226`/`M600` preceding `M98`
+- Fixed potential deadlock when deleting variables
+- Fixed startup issue in SBC mode caused by Chromium singleton lock
+
 Version 3.5.2 (changes since 3.5.1)
 =============
 
