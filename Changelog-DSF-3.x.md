@@ -19,7 +19,7 @@ Bug fixes:
 - Type of `state.thisActive` wasn't nullable
 - Fixed support for `M226`/`M600` preceding `M98`
 - Fixed potential deadlock when deleting variables
-- Fixed startup issue in SBC mode caused by Chromium singleton lock
+- Fixed DWC startup issue in SBC mode caused by Chromium singleton lock
 
 Version 3.5.2 (changes since 3.5.1)
 =============
