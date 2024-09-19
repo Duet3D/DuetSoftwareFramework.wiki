@@ -5,6 +5,9 @@ Compatible versions:
 - RepRapFirmware 3.5.3
 - DuetWebControl 3.5.3
 
+Upgrade notes:
+- If you are using a **Raspberry Pi 5** and upgrade using `apt`, it may be necessary to restore the default config. To achieve this, run `sudo rm /opt/dsf/conf/config.json` prior to `apt`. Without this step, you will get an error stating that the `gpiochip` device could not be opened. The underlying change came from a kernel change from Raspberry Pi, which brings the `gpiochip` numbering in line again with previous Raspberry Pi editions
+
 API changes:
 - Deprecated several methods due to upcoming changes in v3.6
 - Added new preferred overloads for `SetPluginData` and `PatchObjectModel`
