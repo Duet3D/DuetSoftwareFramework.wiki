@@ -6,7 +6,7 @@ New features:
 - Implemented high-performance JSON (de-)serialization in all areas using (custom) source generators
 - .NET applications using DSF 3.6 libraries can be trimmed and/or AOT-compiled
 - `M111` can be used to change DCS logging parameters during runtime (see also [M111 docs](https://docs.duet3d.com/User_manual/Reference/Gcodes#m111-set-debug-level))
-- Added MQTT support via `M586.4`
+- Added MQTT support
 
 API changes:
 - Added new IPC command to rewrite codes being intercepted
