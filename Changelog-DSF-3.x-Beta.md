@@ -1,3 +1,26 @@
+Version 3.6.0-beta.2 (changes since 3.6.0-beta.1)
+==============
+
+New features:
+- Added `M20 C` and `rr_file{s/list}` max parameters
+- Added support for `<fileinfo>.customInfo` via `";customInfo"` comments in G-code jobs
+- Volume label of external drives is reported in the object model where applicable
+
+Changed behaviour:
+- Change data type of minor command fraction (#209)
+- Allow user-defined macros to be parsed as well by `fileinfo` requests
+- Made CORS check for WebSockets stricter
+- Priority codes are preferrably sent to idle channels with the same firmware emulation
+
+Bug fixes:
+- Changed M20 S1 to behave like in RRF
+- Prioritise `M292` to allow custom codes that create blocking message boxes
+- Fixed `M99` support within system macros
+- Added missing slashes to ends of default directories
+- `M32`/`M37` could override the file being printed (#206)
+- Fixed JSON handling of some OM types and of abstract int/float properties
+- Fixed type of outgoing update codes (#204)
+
 Version 3.6.0-beta.1 (changes since 3.5.3)
 ==============
 
