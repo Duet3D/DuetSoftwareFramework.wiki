@@ -16,7 +16,7 @@ Bug fixes:
 - `M99` could cause internal stack level corruption in macro files
 - `M32`/`M37` could override the file being printed (fixes #206)
 - Fixed GetSerializedObjectModel in the API
-- Don't lock job procesosr while waiting for SPI request and allow print cancellation requests to be aborted on SPI connection loss (fixes for potential rare deadlocks)
+- Don't lock job processor while waiting for SPI request and allow print cancellation requests to be aborted on SPI connection loss (fixes for potential rare deadlocks)
 
 Version 3.5.3 (changes since 3.5.2)
 =============
