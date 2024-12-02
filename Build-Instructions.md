@@ -52,7 +52,30 @@ Once it is installed, obtain the `rsync` and `libxxhash` packages from [here](ht
 
 ### Automated deployment of a single project
 
-#### New method using rsync (recommended)
+#### New method using rsync (v3.6 and later, recommended)
+
+You can use this batch script to deploy a single project:
+
+```
+@echo off
+dotnet build -r linux-arm --self-contained /p:DefineConstants=VERIFY_OBJECT_MODEL
+if %errorlevel% neq 0 exit /b %errorlevel%
+
+echo Stopping services...
+ssh root@%~1% "systemctl stop duetcontrolserver duetwebserver"
+
+"C:\Program Files\Git\usr\bin\rsync.exe" -e "'C:\Program Files\Git\usr\bin\ssh.exe'" -ruv "./bin/Debug/net8.0/linux-arm/" root@%~1%:/opt/dsf/bin/
+
+echo Starting services...
+ssh root@%~1% "systemctl start duetcontrolserver duetwebserver duetpluginservice duetpluginservice-root"
+echo Done!
+```
+
+This script can be invoked in the project directory containing the `.csproj` file.
+If you named it `deploy-to.bat`, invoke it via `deploy-to.bat <remote machine>` (e.g. `deploy-to.bat ender3pro`).
+Provided the compilation goes well, this script only copies newer files to the target.
+
+#### New method using rsync (v3.5)
 
 You can use this batch script to deploy a single project:
 
@@ -74,6 +97,7 @@ echo Done!
 This script can be invoked in the project directory containing the `.csproj` file.
 If you named it `deploy-to.bat`, invoke it via `deploy-to.bat <remote machine>` (e.g. `deploy-to.bat ender3pro`).
 Provided the compilation goes well, this script only copies newer files to the target.
+
 
 #### Old method (deprecated, will be removed in v3.6)
 
