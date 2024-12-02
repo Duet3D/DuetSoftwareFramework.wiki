@@ -99,7 +99,7 @@ If you named it `deploy-to.bat`, invoke it via `deploy-to.bat <remote machine>` 
 Provided the compilation goes well, this script only copies newer files to the target.
 
 
-#### Old method (deprecated, will be removed in v3.6)
+#### Old method (deprecated, only supported up to v3.5)
 
 Every .NET application of DSF is references the `DotnetPublishSsh` package which allows you to compile and upload .NET applications for ARMv7/AArch64.
 
