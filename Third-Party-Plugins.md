@@ -88,6 +88,24 @@ In case your plugin needs one or more plugins to be loaded first, you can specif
 
 Like for DWC, dependencies to other plugins may be defined for SBC components. Specify the ID(s) of required plugin(s) in `sbcPluginDependencies` to ensure they are started before your plugin. In addition, package dependencies from `apt` can be specified in the `sbcPackageDependencies` list. These packages are attempted to be installed as part of the plugin installation routine.
 
+### SBC Python Dependencies
+
+Starting from DSF 3.4, third-party plugins may install Python dependencies. Each plugin will have its own Python virtual environment created where all the dependencies will be installed. Dependency versions can be specified using the [pip versioning system](https://peps.python.org/pep-0440/). If no version is specified then the latest stable release on PyPi is used.
+
+```
+  "sbcPythonDependencies": [
+    "dsf-python==3.4.5"
+  ]
+```
+
+Starting from DSF 3.6, Git dependencies are also supported to allow installing a python package directly from github. This method can also be used to install private repos via ssh if the Pi has a valid sshkey.
+
+```
+  "sbcPythonDependencies": [
+    "git+https://git@github.com/Duet3D/dsf-python.git@v3.6-dev#egg=dsf-python"
+  ]
+```
+
 ## SBC Permissions
 
 Starting from DSF 3.3, third-party plugins may be installed from the web interface.
