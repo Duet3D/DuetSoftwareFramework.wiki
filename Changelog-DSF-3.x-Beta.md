@@ -1,3 +1,22 @@
+Version 3.6.0-beta.3 (changes since 3.6.0-beta.2)
+==============
+
+API changes:
+- `pip` install script used for Python plugins can handle a more comprehensive range of packages including packages hosted via `git`
+- HTTP client library has a new optional `RetryDelay` setting (comparable to `AJAX retry delay` in DWC)
+
+New features:
+- IP address of the SBC can be used on 12864 displays
+
+Changed behaviour:
+- `M38` computes the CRC32 checksum instead of the SHA1 hash following the new RRF implementation
+
+Bug fixes:
+- `M28` and `echo` commands didn't create the corresponding directory path if necessary
+- `M470`-`M472` were not working as expected
+- BME pressure and humidity sensor types were incorrect
+- Fixed `echo` output of plain driver ID values
+
 Version 3.6.0-beta.2 (changes since 3.6.0-beta.1)
 ==============
 
