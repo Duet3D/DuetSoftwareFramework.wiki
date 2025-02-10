@@ -1,3 +1,15 @@
+Version 3.6.0-beta.4 (changes since 3.6.0-beta.3)
+==============
+
+API changes:
+- Improved default AppArmor profile for plugins so that `env` can be used
+
+Bug fixes:
+- Fixed support for more than 9 axes
+- Fixed issue handling modules with no version number and improved Python dependency install script (thanks @stuartofmt)
+- Allow anonymous MQTT configurations and made M586.4 C, K, U parameters optional
+- Fixed bug where observable collections (like `state.messageBox.choices`) did not fire update events
+
 Version 3.6.0-beta.3 (changes since 3.6.0-beta.2)
 ==============
 
