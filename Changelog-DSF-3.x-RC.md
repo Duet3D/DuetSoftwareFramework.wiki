@@ -1,3 +1,17 @@
+Version 3.6.0-rc.1 (changes since 3.6.0-beta.4)
+==================
+
+Compatible versions:
+- RepRapFirmware 3.6.0-rc.1
+- DuetWebControl 3.6.0-rc.1
+
+Bug fixes:
+- If more than 9 axes were defined, re-racking of axes on move update could occur
+- Fixed typo in `sensors.probes[].touchMode`
+- Fixed parsing of keywords followed by brace without a space in between
+- DSF didn't keep track of vars created by `M260`/`M261`
+- MQTT support required `M118 L6` instead of `M118 P6`
+
 Version 3.5.3-rc.1 (changes since 3.5.2)
 ==================
 
