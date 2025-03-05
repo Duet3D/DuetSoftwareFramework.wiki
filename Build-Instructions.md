@@ -1,5 +1,5 @@
 In order to build packages like those on the package feed, check out the `build.sh` script in the `pkg` directory.
-If you wish to make changes to the existing software and to test it, you need to get the [latest .NET SDK](https://dotnet.microsoft.com/download/dotnet-core) first.
+If you wish to make changes to the existing software and to test it, you need to get the [.NET SDK 8](https://dotnet.microsoft.com/download/dotnet-core) first.
 
 # Preparing the remote system
 
@@ -174,4 +174,4 @@ If you updated solution-wide dependencies, it is a good idea to run this script 
 
 # Building on the SBC itself
 
-Of course you can compile the required components on the SBC itself. Once the latest .NET SDK has been installed, enter the directory of the DSF application you want to compile and run `dotnet build -o /opt/dsf/bin`. This will generate suitable binaries for you. Make sure to stop/start the DSF services as well as mentioned in the instructions above.
+Of course you can compile the required components on the SBC itself. Once the .NET SDK has been installed, enter the directory of the DSF application you want to compile and run `dotnet build -o /opt/dsf/bin`. This will generate suitable binaries for you. Make sure to stop/start the DSF services as well as mentioned in the instructions above.
