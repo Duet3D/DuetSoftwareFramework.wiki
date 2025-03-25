@@ -8,6 +8,7 @@ Compatible versions:
 Bug fixes:
 - `M36` when invoked without parameters did not return `customInfo`
 - `position` property was missing in pulsed filament sensors
+- `abort` always required an expression
 
 Version 3.6.0-rc.1 (changes since 3.5.4)
 ==================
