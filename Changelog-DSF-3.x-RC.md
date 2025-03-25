@@ -1,3 +1,14 @@
+Version 3.6.0-rc.2 (changes since 3.6.0-rc.1)
+==================
+
+Compatible versions:
+- RepRapFirmware 3.6.0-rc.2
+- DuetWebControl 3.6.0-rc.2
+
+Bug fixes:
+- `M36` when invoked without parameters did not return `customInfo`
+- `position` property was missing in pulsed filament sensors
+
 Version 3.6.0-rc.1 (changes since 3.5.4)
 ==================
 
