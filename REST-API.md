@@ -65,7 +65,21 @@ Although the WebSocket server implements a server-side keep-alive interval, this
 
 If the query is no WebSocket request, HTTP code `400` is returned. In case password protection is enabled and the session key is missing or invalid, HTTP code `403` is returned.
 
+# GET /machine/model
+
+Query the full object model. The model is returned as a JSON object.
+
+Returns one of these HTTP status codes:
+
+- `200`: Query OK, current object model is returned as `application/json`
+- `403`: Forbidden (missing or invalid `X-Session-Key` header)
+- `500`: Generic error
+- `502`: Incompatible DCS version
+- `503`: DCS is unavailable
+
 # GET /machine/status
+
+- Deprecated. `/machine/model` is preferred, see above
 
 Query the full object model. The model is returned as a JSON object.
 
