@@ -1,3 +1,17 @@
+Version 3.6.0-rc.3 (changes since 3.6.0-rc.3)
+==================
+
+Compatible versions:
+- RepRapFirmware 3.6.0-rc.3
+- DuetWebControl 3.6.0-rc.3
+
+Bug fixes:
+- Fixed `DocGen` project
+- Improved documentation of some object model properties
+- Axis re-racking with many axes could occur under certain situations
+- Handling of UTF8 BOMs when parsing footers of very small files was not working properly
+- Fixed output formatting of single-valued arrays
+
 Version 3.6.0-rc.2 (changes since 3.6.0-rc.1)
 ==================
 
