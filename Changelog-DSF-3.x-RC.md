@@ -1,4 +1,4 @@
-Version 3.6.0-rc.3 (changes since 3.6.0-rc.3)
+Version 3.6.0-rc.3 (changes since 3.6.0-rc.2)
 ==================
 
 Compatible versions:
