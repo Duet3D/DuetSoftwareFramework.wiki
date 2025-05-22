@@ -31,6 +31,8 @@ API changes:
 - Change data type of minor command fraction (#209)
 
 Bug fixes:
+- `M586 P0 Rnnn` did not change the HTTP(S) port
+- Fixed default first param value for `rr_filelist` and `rr_files`
 - If more than 9 axes were defined, re-racking of axes on move update could occur
 - Fixed typo in `sensors.probes[].touchMode`
 - Fixed parsing of keywords followed by brace without a space in between
