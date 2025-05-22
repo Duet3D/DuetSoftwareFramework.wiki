@@ -1,3 +1,65 @@
+Version 3.6.0 (changes since 3.5.4, in preparation)
+=============
+
+Compatible versions:
+- RepRapFirmware 3.6.0
+- DuetWebControl 3.6.0
+
+Changed behaviour:
+- `M38` computes the CRC32 checksum instead of the SHA1 hash following the new RRF implementation
+- Allow user-defined macros to be parsed as well by `fileinfo` requests
+- Made CORS check for WebSockets stricter
+- Priority codes are preferrably sent to idle channels with the same firmware emulation
+
+New features:
+- IP address of the SBC can be used on 12864 displays
+- Added `M20 C` and `rr_file{s/list}` max parameters
+- Added support for `<fileinfo>.customInfo` via `";customInfo"` comments in G-code jobs
+- Volume label of external drives is reported in the object model where applicable
+- Upgraded base from .NET 6 to .NET 8
+- Implemented high-performance JSON (de-)serialization in all areas using (custom) source generators
+- .NET applications using DSF 3.6 libraries can be trimmed and/or AOT-compiled
+- `M111` can be used to change DCS logging parameters during runtime (see also [M111 docs](https://docs.duet3d.com/User_manual/Reference/Gcodes#m111-set-debug-level))
+- Added MQTT support
+
+API changes:
+- Improved default AppArmor profile for plugins so that env can be used
+- `pip` install script used for Python plugins can handle a more comprehensive range of packages including packages hosted via `git`
+- HTTP client library has a new optional `RetryDelay` setting (comparable to `AJAX retry delay` in DWC)
+- Added new IPC command to rewrite codes being intercepted
+- Python plugins are now installed installed in their own venv (thanks @stuartofmt)
+- Change data type of minor command fraction (#209)
+
+Bug fixes:
+- If more than 9 axes were defined, re-racking of axes on move update could occur
+- Fixed typo in `sensors.probes[].touchMode`
+- Fixed parsing of keywords followed by brace without a space in between
+- DSF didn't keep track of vars created by `M260`/`M261`
+- MQTT support required `M118 L6` instead of `M118 P6` (changed since 3.6.0-beta.1)
+- Fixed support for more than 9 axes
+- Fixed issue handling modules with no version number and improved Python dependency install script (thanks @stuartofmt)
+- Allow anonymous MQTT configurations and made M586.4 C, K, U parameters optional
+- Fixed bug where observable collections (like `state.messageBox.choices`) did not fire update events
+- `M28` and `echo` commands didn't create the corresponding directory path if necessary
+- `M470`-`M472` were not working as expected
+- BME pressure and humidity sensor types were incorrect
+- Fixed `echo` output of plain driver ID values
+- Changed M20 S1 to behave like in RRF
+- Prioritise `M292` to allow custom codes that create blocking message boxes
+- Fixed `M99` support within system macros
+- Added missing slashes to ends of default directories
+- `M32`/`M37` could override the file being printed (#206)
+- Fixed JSON handling of some OM types and of abstract int/float properties
+- Fixed type of outgoing update codes (#204)
+- `M36` when invoked without parameters did not return `customInfo`
+- `position` property was missing in pulsed filament sensors
+- `abort` always required an expression
+- Fixed `DocGen` project
+- Improved documentation of some object model properties
+- Axis re-racking with many axes could occur under certain situations
+- Handling of UTF8 BOMs when parsing footers of very small files was not working properly
+- Fixed output formatting of single-valued arrays
+
 Version 3.5.4 (changes since 3.5.3)
 =============
 
