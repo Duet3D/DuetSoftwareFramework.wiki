@@ -1,4 +1,21 @@
-Version 3.6.0 (changes since 3.5.4, in preparation)
+Version 3.6.1 (changes since 3.6.0, in preparation)
+=============
+
+Compatible versions:
+- RepRapFirmware 3.6.1
+- DuetWebControl 3.6.1
+
+New features:
+- Added some more details to SPI disconnect error messages
+- Added support for `M505.1`
+
+Bug fixes:
+- Fixed debug logging for configs with many axes
+- Fixed `M552 S1` for Ethernet profiles when using NetworkManager
+- Fixed bug where plugins were not stopped correctly
+- Fixed `Rewrite` command for intercepting connections
+
+Version 3.6.0 (changes since 3.5.4)
 =============
 
 Compatible versions:
