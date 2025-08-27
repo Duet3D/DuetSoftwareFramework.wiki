@@ -1,4 +1,4 @@
-Version 3.6.1 (changes since 3.6.0, in preparation)
+Version 3.6.1 (changes since 3.6.0)
 =============
 
 Compatible versions:
