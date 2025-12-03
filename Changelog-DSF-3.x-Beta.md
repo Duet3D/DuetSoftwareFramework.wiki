@@ -1,3 +1,16 @@
+Version 3.6.2-beta.1 (changes since 3.6.1)
+==============
+
+New features:
+- Added support for ADS131 temp sensor
+- Explicit line numbers are now passed to RRF and included in every JSON response if present
+
+Bug fixes:
+- Don't allow `systemctl` to ask for passwords in the pre/post upgrade scripts
+- Fixed case of `SDinfo` in M39 JSON response
+- Bug fix for `M589` (set up WiFi hotspot)
+- Changed `M552` to disable NM interface only is there is an active profile
+
 Version 3.6.0-beta.4 (changes since 3.6.0-beta.3)
 ==============
 
