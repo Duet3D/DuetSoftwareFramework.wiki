@@ -1,3 +1,24 @@
+Version 3.6.2-rc.1 (changes since 3.6.1)
+==================
+
+Compatible versions:
+- RepRapFirmware 3.6.2-rc.1
+- DuetWebControl 3.6.2-rc.1
+
+New features:
+- Added support for ADS131 temp sensor
+- Explicit line numbers are now passed to RRF and included in every JSON response if present
+- Updated pipInstall2 script (thanks stuoartofmt, see https://github.com/stuartofmt/pipInstall/blob/master/Version2/pipInstall2.md)
+
+Bug fixes:
+- Don't allow `systemctl` to ask for passwords in the pre/post upgrade scripts
+- Fixed case of `SDinfo` in M39 JSON response
+- Bug fix for `M589` (set up WiFi hotspot)
+- Changed `M552` to disable NM interface only is there is an active profile
+- Fixed unit of `move.extruders[].speed` in the property description
+- Don't allow infinite retries in full SPI transfers
+- Some SBC-only keys were not reported by `M409` in SBC mode
+
 Version 3.6.0-rc.3 (changes since 3.6.0-rc.2)
 ==================
 
