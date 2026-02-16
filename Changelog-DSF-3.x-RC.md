@@ -6,7 +6,7 @@ Compatible versions:
 - DuetWebControl 3.6.2-rc.1
 
 New features:
-- Added support for ADS131 temp sensor
+- Added support for ADS131 analog sensor
 - Explicit line numbers are now passed to RRF and included in every JSON response if present
 - Updated pipInstall2 script (thanks stuoartofmt, see https://github.com/stuartofmt/pipInstall/blob/master/Version2/pipInstall2.md)
 
