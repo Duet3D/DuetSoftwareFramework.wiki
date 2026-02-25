@@ -106,6 +106,8 @@ Starting from DSF 3.6, Git dependencies are also supported to allow installing a
   ]
 ```
 
+If you need more granular control of your Python dependencies, please check out the [pipInstall2](https://github.com/stuartofmt/pipInstall/blob/master/Version2/pipInstall2.md) documentation.
+
 ## SBC Permissions
 
 Starting from DSF 3.3, third-party plugins may be installed from the web interface.
