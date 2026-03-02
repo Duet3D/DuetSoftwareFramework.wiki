@@ -19,6 +19,7 @@ Bug fixes:
 - Don't allow infinite retries in full SPI transfers
 - Some SBC-only keys were not reported by `M409` in SBC mode
 - Fixed code reply handling for codes that were sent from USB but interpreted by DSF
+- Fixed HTTP(S) state detection
 
 Version 3.6.1 (changes since 3.6.0)
 =============
