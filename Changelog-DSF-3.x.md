@@ -20,6 +20,7 @@ Bug fixes:
 - Some SBC-only keys were not reported by `M409` in SBC mode
 - Fixed code reply handling for codes that were sent from USB but interpreted by DSF
 - Fixed HTTP(S) state detection
+- Fixed overflow when parsing thumbnails via M36.1
 
 Version 3.6.1 (changes since 3.6.0)
 =============
