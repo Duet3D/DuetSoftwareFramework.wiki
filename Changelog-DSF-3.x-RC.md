@@ -1,3 +1,21 @@
+Version 3.6.3-rc.1 (changes since 3.6.2)
+=============
+
+Compatible versions:
+- RepRapFirmware 3.6.3-rc.1
+- DuetWebControl 3.6.3-rc.1
+
+New features:
+- Updated pipInstall2 to the latest version
+
+Bug fixes:
+- Added missing `scanningAnalog` probe type to DSF OM
+- Fixed handling of empty OM responses (means OM query too big)
+- `M112` or `M999` from text-based inputs could be cancelled before execution
+- RepRapFirmware could not request multiple codes for execution in DSF at once
+- Under certain circumstances DCS could terminate prematurely on E-STOP
+- Fixed Cache-Control handling in DWS
+
 Version 3.6.2-rc.1 (changes since 3.6.1)
 ==================
 
