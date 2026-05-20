@@ -15,6 +15,7 @@ Bug fixes:
 - RepRapFirmware could not request multiple codes for execution in DSF at once
 - Under certain circumstances DCS could terminate prematurely on E-STOP
 - Fixed Cache-Control handling in DWS
+- Fixed potentially wrong pause offsets used by M226
 
 Version 3.6.2-rc.1 (changes since 3.6.1)
 ==================
