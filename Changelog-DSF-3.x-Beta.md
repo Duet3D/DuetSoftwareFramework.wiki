@@ -1,3 +1,25 @@
+Version 3.7.0-beta.1 (changes since 3.6.3)
+==============
+
+New features:
+- Added support for SBC mode over USB
+- Added `DSF_SOCKET_PATH` environment variable to override the socket location
+- Support for `M581.1` (event triggers) with SBC-side fields
+- Greatly improved code and expression parsers
+- Secure delete request forwarded to RRF
+- Decimal-place support when evaluating expressions (#192)
+- Migrated all projects to `System.CommandLine` for better parameter parsing
+- Completely overhauled DCS architecture using proper hosted services using .NET 10
+
+Changed behaviour:
+- Increased CPU and IO scheduling priority for DCS
+- More robust postinst scripts; install scripts no longer prompt for a password via systemctl; explicit dsf user group assignment on upgrade
+- `rr_model`/`M409` omit null values unless `F"n"` is given
+
+Bug fixes:
+- Fixed axis re-racking in certain situations, UTF-8 BOM handling in footers, thumbnail offset/overflow bugs
+- Numerous plugin-service stability and startup fixes
+
 Version 3.6.2-beta.1 (changes since 3.6.1)
 ==============
 
