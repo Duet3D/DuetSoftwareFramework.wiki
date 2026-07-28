@@ -1,3 +1,52 @@
+Version 3.7.0-beta.2 (changes since 3.7.0-beta.1)
+==============
+
+New features:
+- Added optional `NativeAOT` builds via the `AotPublish` property (off by default), a container to cross-build for `linux-arm`, `linux-arm64` and `linux-x64`, and a `--aot` packager option that drops the `duetruntime` dependency
+- Added `SetWifiCountry` to set the WiFi regulatory domain
+- Added optional key path filters to `GetObjectModel`
+- Software upgrade progress is reported during `M997 S2`, including installs from `.deb` or `dsf-update.zip` files; `DuetPiManagementPlugin` reports the configured package feed as plugin data
+- Added `IpcJsonBufferSize` setting to configure the IPC receive chunk size
+- Added `README` files to the NuGet packages
+
+API changes:
+- Bumped the IPC protocol version to 13
+- Removed `SetObjectModel`, `LockObjectModel` and `UnlockObjectModel`; `PatchObjectModel` is now the only object model writer and locks itself internally
+- Added a generated model descriptor API for reflection-free property enumeration and get/set by name
+- Added `ConfigureAwait` to further public APIs
+- `DuetSharedLibrary` no longer ships XML documentation
+
+Object model changes:
+- Added `boards[].timeout`, `move.currentMove.filePosition` and `state.restorePoints[].gCommandNumber`
+- Added `sbc.upgrade` with `message` and an optional `progress` value while a software upgrade is running
+
+Changed behaviour:
+- Replaced `ImageSharp` with an internal PNG encoder because it requires a paid license key as of v4.0; icon pixel data is only decoded when the thumbnail content is requested
+- Replaced `System.Device.Gpio` and `System.Device.Spi` with native drivers
+- Greatly reduced GC pressure and IPC allocations across `DCS` (chunked JSON reads, pooled buffers, gathered writes, source-generated log messages) and `DCS` now runs with `SustainedLowLatency`
+- Reduced reflection use across the object model pipeline
+- Max code buffer space per channel is computed dynamically, which greatly improves throughput when simulating files with only one motion system
+- Migrated `DuetWebServer` to minimal APIs and the slim host builder
+- Regex settings are plain patterns now (existing configuration files are migrated) and configured lists replace the defaults instead of extending them
+- Removed `SocketPollInterval`; dead peers are detected when a new plugin service registers
+- Network protocol initialization runs in parallel and no longer aborts plugin start-up when one service is unavailable
+- Improved error messages in USB mode, added a delay between USB reconnect attempts, and the transfer phase is reported on SPI disconnect
+- More robust pre/post install scripts when systemd is not running
+- Updated NuGet dependencies to the latest versions
+
+Bug fixes:
+- Fixed a deadlock in the plugin subsystem
+- Fixed IAP updates over USB and bad responses when exchanging headers
+- `M997` could be cancelled prematurely returning an invalid error message
+- `M999` replies were lost because `DCS` stopped before they reached the clients
+- Fixed exceptions being sent as success responses in the code stream and on malformed JSON
+- Fixed expression evaluation of enums to use their JSON name
+- Fixed `CodeInterception` waiting for a pulse from a terminated processor
+- Truncated icon thumbnails yielded garbage pixels instead of being rejected
+- `PluginManager` re-serialized plugin data instead of printing it raw
+- `CodeStream` was packaged into `duetruntime` instead of `duettools`
+- Improved logging behaviour on failed start-ups
+
 Version 3.7.0-beta.1 (changes since 3.6.3)
 ==============
 
