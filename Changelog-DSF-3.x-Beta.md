@@ -54,6 +54,7 @@ Bug fixes:
 - `CodeStream` was packaged into `duetruntime` instead of `duettools`
 - Leftover plugin processes were killed by PID after the process had already exited
 - Improved logging behaviour on failed start-ups
+- A locally modified configuration file no longer prevents unattended upgrades of the DSF packages
 
 Version 3.7.0-beta.1 (changes since 3.6.3)
 ==============
