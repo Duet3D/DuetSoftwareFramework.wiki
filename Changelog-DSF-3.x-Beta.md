@@ -30,8 +30,7 @@ Changed behaviour:
 - Regex settings are plain patterns now (existing configuration files are migrated) and configured lists replace the defaults instead of extending them
 - Removed `SocketPollInterval`; dead peers are detected when a new plugin service registers
 - Network protocol initialization runs in parallel and no longer aborts plugin start-up when one service is unavailable
-- `M997 S2` and system package installations run in their own transient systemd units (`dsf-update` and `dsf-package`) so they are no longer terminated when the upgrade replaces the services that started them
-- Output of package operations is captured by the journal and can be read back with `journalctl -u dsf-update`
+- `M997 S2` and system package installations run in their own transient systemd units (`dsf-update` and `dsf-package`) so they are no longer terminated when the upgrade replaces the services that started them; `systemctl status dsf-update` reports whether one is still running
 - Removed the `KillMode` override from `duetpluginservice-root`, so child processes started by root plugins are stopped together with the service; plugins that need work to outlive a service restart must run it in their own systemd unit
 - Improved error messages in USB mode, added a delay between USB reconnect attempts, and the transfer phase is reported on SPI disconnect
 - More robust pre/post install scripts when systemd is not running
@@ -52,9 +51,9 @@ Bug fixes:
 - Truncated icon thumbnails yielded garbage pixels instead of being rejected
 - `PluginManager` re-serialized plugin data instead of printing it raw
 - `CodeStream` was packaged into `duetruntime` instead of `duettools`
+- A locally modified configuration file prevented unattended upgrades of the DSF packages
 - Leftover plugin processes were killed by PID after the process had already exited
 - Improved logging behaviour on failed start-ups
-- A locally modified configuration file no longer prevents unattended upgrades of the DSF packages
 
 Version 3.7.0-beta.1 (changes since 3.6.3)
 ==============
