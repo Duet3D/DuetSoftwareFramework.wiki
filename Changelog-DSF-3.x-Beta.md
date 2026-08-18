@@ -20,8 +20,12 @@ Object model changes:
 Changed behaviour:
 - Object model queries no longer ask RRF for null values, they are reconstructed from the properties missing in the response
 - Stable versions are packaged from Release binaries
+- Replaced most mutual exclusion locks in `DCS` with an allocation-free async lock
+- Code parsing no longer takes object model read locks, the machine mode and Marlin emulation state are mirrored into lock-free fields instead
+- The object model documentation on the RRF wiki is regenerated automatically by CI and notes that obsolete fields can be queried using the `o` flag
 
 Bug fixes:
+- `sbc.cpu.hardware` was null on 64-bit kernels that no longer report a Hardware line in `/proc/cpuinfo`
 - Pooled codes kept the reply log level of their previous run, so replies could be logged at a stale level or not at all
 - Software update failures reported a cancellation instead of the actual error
 - `model.json` was missing `agc` and `filamentPresent` for rotating magnet filament monitors
