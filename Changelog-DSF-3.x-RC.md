@@ -28,6 +28,7 @@ Bug fixes:
 - Uploaded file names lost plus signs and percent escapes on the `rr_` endpoints because query values were decoded twice (#159)
 - `InputShapingType.EI2` and `EI3` serialized as `eI2` and `eI3`
 - Jobs pages whose path contains a dot could not be reloaded
+- Resuming a job in Fanuc or LaserWeb style G-code lost the modal G0/G1/G2/G3 command, so the first line without a command letter was not recognised
 
 Version 3.6.3-rc.1 (changes since 3.6.2)
 =============
