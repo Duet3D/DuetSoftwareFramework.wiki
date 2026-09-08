@@ -5,6 +5,9 @@ Compatible versions:
 - RepRapFirmware 3.7.0-rc.1
 - DuetWebControl 3.7.0-rc.1
 
+Upgrade notes:
+- DuetControlServer reserves 256 MiB of memory via `MemoryMin` now, which requires the memory cgroup controller. New DuetPi images enable it, on an existing installation add `cgroup_enable=memory` to `cmdline.txt`, else the setting stays without effect
+
 New features:
 - Job and macro file errors report the filename instead of the channel, matching RRF, and the filenames are derived from the physical path
 - Object height is detected from `max_z_height` (OrcaSlicer), `MAXZ` (Cura) and `Height` (Fusion 360) comments via the new `ObjectHeightFilters` setting, like RepRapFirmware does
@@ -20,7 +23,6 @@ Changed behaviour:
 - Local variables of closed code blocks are deleted only when they are redeclared or the file is closed, so a pause can rewind into their scope
 - `DuetHttpClient` URL-encodes every query parameter and sends virtual paths the way DWC does
 - Increased `FileInfoReadLimitFooter` from 256 KiB to 400 KiB to match RepRapFirmware
-- `duetcontrolserver.service` reserves 256 MiB of memory via `MemoryMin`, which requires the memory cgroup controller (`cgroup_enable=memory` in `cmdline.txt`)
 - Codes that exceed the transfer buffer report a proper error instead of a generic failure
 - Aborted macro files and file abort requests are logged at Debug level on the Daemon channel
 
