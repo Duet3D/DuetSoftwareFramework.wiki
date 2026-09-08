@@ -7,7 +7,7 @@ Compatible versions:
 
 New features:
 - Job and macro file errors report the filename instead of the channel, matching RRF, and the filenames are derived from the physical path
-- Object height is detected from `max_z_height` (OrcaSlicer), `MAXZ` (Cura) and `Height` (Fusion 360) comments via the new `ObjectHeightFilters` setting
+- Object height is detected from `max_z_height` (OrcaSlicer), `MAXZ` (Cura) and `Height` (Fusion 360) comments via the new `ObjectHeightFilters` setting, like RepRapFirmware does
 - Added `LAYER_COUNT` (Cura) and `total layer number` (OrcaSlicer) to `NumLayersFilters`
 
 Object model changes:
