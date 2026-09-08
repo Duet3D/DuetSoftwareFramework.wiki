@@ -7,6 +7,8 @@ Compatible versions:
 
 New features:
 - Job and macro file errors report the filename instead of the channel, matching RRF, and the filenames are derived from the physical path
+- Object height is detected from `max_z_height` (OrcaSlicer), `MAXZ` (Cura) and `Height` (Fusion 360) comments via the new `ObjectHeightFilters` setting
+- Added `LAYER_COUNT` (Cura) and `total layer number` (OrcaSlicer) to `NumLayersFilters`
 
 Object model changes:
 - Added `move.minSpeed`
@@ -17,6 +19,10 @@ Changed behaviour:
 - `M598` from a file channel makes the file readers rendezvous like the firmware streams do
 - Local variables of closed code blocks are deleted only when they are redeclared or the file is closed, so a pause can rewind into their scope
 - `DuetHttpClient` URL-encodes every query parameter and sends virtual paths the way DWC does
+- Increased `FileInfoReadLimitFooter` from 256 KiB to 400 KiB to match RepRapFirmware
+- `duetcontrolserver.service` reserves 256 MiB of memory via `MemoryMin`, which requires the memory cgroup controller (`cgroup_enable=memory` in `cmdline.txt`)
+- Codes that exceed the transfer buffer report a proper error instead of a generic failure
+- Aborted macro files and file abort requests are logged at Debug level on the Daemon channel
 
 Bug fixes:
 - Matched file sync requests were never removed, so every following sync at the same file position deadlocked
@@ -29,6 +35,8 @@ Bug fixes:
 - `InputShapingType.EI2` and `EI3` serialized as `eI2` and `eI3`
 - Jobs pages whose path contains a dot could not be reloaded
 - Resuming a job in Fanuc or LaserWeb style G-code lost the modal G0/G1/G2/G3 command, so the first line without a command letter was not recognised
+- Object height of files whose last layer is bigger than the footer read limit was not detected (forum 39435)
+- `M99` in SBC mode could cause a spurious out-of-order reply warning (forum 39434)
 
 Version 3.6.3-rc.1 (changes since 3.6.2)
 =============
