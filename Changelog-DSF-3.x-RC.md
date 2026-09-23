@@ -1,3 +1,14 @@
+Version 3.7.0-rc.2 (changes since 3.7.0-rc.1)
+=============
+
+Compatible versions:
+- RepRapFirmware 3.7.0-rc.2
+- DuetWebControl 3.7.0-rc.2
+
+Bug fixes:
+- The object model could get out of sync after SPI timeouts, because pending link requests were not invalidated on reconnect and responses could be assigned to queries that had not been sent
+- Sporadic TfrRdy timeouts in SBC mode because the GPIO monitor thread could report an edge with the pin level from before it (forum 39459)
+
 Version 3.7.0-rc.1 (changes since 3.7.0-beta.3)
 =============
 
@@ -12,10 +23,6 @@ New features:
 - Job and macro file errors report the filename instead of the channel, matching RRF, and the filenames are derived from the physical path
 - Object height is detected from `max_z_height` (OrcaSlicer), `MAXZ` (Cura) and `Height` (Fusion 360) comments via the new `ObjectHeightFilters` setting, like RepRapFirmware does
 - Added `LAYER_COUNT` (Cura) and `total layer number` (OrcaSlicer) to `NumLayersFilters`
-
-Object model changes:
-- Added `move.minSpeed`
-- Added `boards[].accelerometer.samplingRate` and `boards[].accelerometer.resolution`
 
 Changed behaviour:
 - Meta command gating uses a per-channel executing-state shadow instead of the lagging `inputs[].active` checks, so no full model sync is needed after `M596`
