@@ -1,3 +1,13 @@
+Version 3.6.4 (changes since 3.6.3)
+=============
+
+Compatible versions:
+- RepRapFirmware 3.6.4
+- DuetWebControl 3.6.4
+
+Object model changes:
+- Deprecated `boards[].accelerometer`, DSF 3.7 reports accelerometers as `sensors.accelerometers[]` instead
+
 Version 3.6.3 (changes since 3.6.2)
 =============
 
