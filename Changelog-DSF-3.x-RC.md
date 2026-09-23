@@ -6,7 +6,7 @@ Compatible versions:
 - DuetWebControl 3.7.0-rc.2
 
 Object model changes:
-- Added `sensors.accelerometers[]` with `board`, `orientation`, `points`, `resolution`, `runs` and `samplingRate`, one entry per configured M955 P number
+- Added `sensors.accelerometers[]` with `orientation`, `points`, `port`, `resolution`, `runs` and `samplingRate`, one entry per configured M955 P number
 - Removed `boards[].accelerometer`
 
 Bug fixes:
