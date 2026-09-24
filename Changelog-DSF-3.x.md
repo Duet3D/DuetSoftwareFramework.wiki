@@ -8,6 +8,9 @@ Compatible versions:
 Object model changes:
 - Deprecated `boards[].accelerometer`, DSF 3.7 reports accelerometers as `sensors.accelerometers[]` instead
 
+Bug fixes:
+- Files written by `echo >` and M28 started with a UTF-8 byte order mark, so macros written in SBC mode failed with "Bad command" once the SD card was used in standalone mode
+
 Version 3.6.3 (changes since 3.6.2)
 =============
 
