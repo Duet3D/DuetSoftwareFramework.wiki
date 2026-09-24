@@ -5,6 +5,9 @@ Compatible versions:
 - RepRapFirmware 3.7.0-rc.2
 - DuetWebControl 3.7.0-rc.2
 
+Upgrade notes:
+- The default `NumLayersFilters` in `config.json` now anchor their patterns to the start of the line. Existing installations keep their own `config.json`, so apply the same change by hand to get the layer count fix
+
 Object model changes:
 - Added `sensors.accelerometers[]` with `orientation`, `points`, `port`, `resolution`, `runs` and `samplingRate`, one entry per configured M955 P number
 - Removed `boards[].accelerometer`
@@ -12,6 +15,7 @@ Object model changes:
 Bug fixes:
 - The object model could get out of sync after SPI timeouts, because pending link requests were not invalidated on reconnect and responses could be assigned to queries that had not been sent
 - Sporadic TfrRdy timeouts in SBC mode because the GPIO monitor thread could report an edge with the pin level from before it (forum 39459)
+- The layer count of G-code files from preFlight was detected wrongly because the `NumLayersFilters` patterns matched their keywords anywhere in a line
 
 Version 3.7.0-rc.1 (changes since 3.7.0-beta.3)
 =============
