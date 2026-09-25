@@ -10,7 +10,7 @@ Upgrade notes:
 
 Bug fixes:
 - The object model could get out of sync after SPI timeouts, because pending link requests were not invalidated on reconnect and responses could be assigned to queries that had not been sent
-- Sporadic TfrRdy timeouts in SBC mode because the GPIO monitor thread could report an edge with the pin level from before it (forum 39459)
+- Sporadic TfrRdy timeouts in SBC mode because the GPIO monitor thread could report an edge with the pin level from before it
 - The layer count of G-code files from preFlight was detected wrongly because the `NumLayersFilters` patterns matched their keywords anywhere in a line
 - Files written by `echo >` and M28 started with a UTF-8 byte order mark, so macros written in SBC mode failed with "Bad command" once the SD card was used in standalone mode
 
