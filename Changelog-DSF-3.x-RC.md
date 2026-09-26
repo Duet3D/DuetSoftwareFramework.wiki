@@ -6,7 +6,7 @@ Compatible versions:
 - DuetWebControl 3.7.0-rc.2
 
 Upgrade notes:
-- The default `NumLayersFilters` in `config.json` now anchor their patterns to the start of the line. Existing installations keep their own `config.json`, so apply the same change by hand to get the layer count fix
+- The default `NumLayersFilters` in `config.json` now anchor their patterns to the start of the line. An unmodified `config.json` is updated automatically, but installations with a modified `config.json` keep their own copy, so apply the same change by hand there to get the layer count fix
 
 Bug fixes:
 - The object model could get out of sync after SPI timeouts, because pending link requests were not invalidated on reconnect and responses could be assigned to queries that had not been sent
