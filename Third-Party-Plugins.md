@@ -115,9 +115,9 @@ If you need more granular control of your Python dependencies, please check out 
 
 ### SBC Config Files
 
-Starting from DSF 3.5, a plugin may ship config files that the user is expected to edit. List them in `sbcConfigFiles` and they will not be overwritten when a newer version of the plugin is installed, nor removed when the files of the previous version are deleted during the upgrade.
+Starting from DSF 3.5, config files can be retained when a plugin is upgraded. Every file listed in `sbcConfigFiles` is left as it is: it is not overwritten by the file from the new plugin bundle, and it is not deleted when the files of the previous version are removed during the upgrade.
 
-Each filename is given either relative to `0:/sys` (e.g. `motion.conf`) or relative to the virtual SD directory (e.g. `sys/motion.conf`). Drive prefixes as in `0:/sys/motion.conf` are not permitted. The files themselves are shipped in the `sd/` directory of the ZIP bundle like any other SD file.
+Each filename is given either relative to `0:/sys` (e.g. `motion.conf`) or relative to the virtual SD directory (e.g. `sys/motion.conf`). Drive prefixes as in `0:/sys/motion.conf` are not permitted.
 
 ```
   "sbcConfigFiles": [
