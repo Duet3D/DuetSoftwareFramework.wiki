@@ -46,16 +46,19 @@ Every plugin must provide a `plugin.json` in the root of its ZIP bundle. It may 
   "version": "1.0.0",
   "license": "LGPL-3.0-or-later",
   "homepage": null,
-  "tags: ["demo"],
-  "dwcVersion": "3.3.0-b2",
+  "tags": ["demo"],
+  "dwcVersion": "3.7.0",
   "dwcDependencies": [],
   "sbcRequired": false,
   "sbcDsfVersion": null,
   "sbcExecutable": null,
   "sbcExecutableArguments": null,
   "sbcExtraExecutables": [],
+  "sbcAutoRestart": false,
+  "sbcNotifyStarted": false,
   "sbcOutputRedirected": true,
   "sbcPermissions": [],
+  "sbcConfigFiles": [],
   "sbcPackageDependencies": [],
   "sbcPythonDependencies": [],
   "sbcPluginDependencies": [],
@@ -66,9 +69,11 @@ Every plugin must provide a `plugin.json` in the root of its ZIP bundle. It may 
 
 where unused attributes may be omitted. Values for `id`, `name`, and `author` must be always specified.
 
-`id` must be a simple string consisting only of alphanumeric characters and it must not exceed 32 characters. `name` may consist only of alphanumeric characters, spaces, dashes (`-`), and underscores (`_`). It must not be empty and may not exceed 64 characters.
+`id` must be a simple string consisting only of alphanumeric characters and it must not exceed 32 characters. It is compared case-insensitively, so two plugins whose IDs differ only in case cannot be installed next to each other, and for plugins with DWC components it is the Webpack chunk name as well. `name` may consist only of alphanumeric characters, spaces, dashes (`-`), and underscores (`_`). It must not be empty and may not exceed 64 characters.
 
-`sbcPythonDependencies` has been introduced with DSF 3.4.
+`sbcExecutable` and the filenames in `sbcExtraExecutables` are relative to the `dsf/` directory and must not contain `..`. A plugin may ship different binaries per architecture in subdirectories of `dsf/`, in which case the filenames are looked up there as well. Supported architectures are `arm`, `arm64`, `x86` and `x86_64`.
+
+`sbcConfigFiles` and `sbcAutoRestart` have been introduced with DSF 3.5, `sbcNotifyStarted` with DSF 3.7, and `sbcPythonDependencies` with DSF 3.4.
 
 See the [PluginManifest](https://duet3d.github.io/DuetSoftwareFramework/api/DuetAPI.ObjectModel.PluginManifest.html#properties) class documentation for further information about the provided fields.
 
@@ -108,6 +113,26 @@ Starting from DSF 3.6, Git dependencies are also supported to allow installing a
 
 If you need more granular control of your Python dependencies, please check out the [pipInstall2](https://github.com/stuartofmt/pipInstall/blob/master/Version2/pipInstall2.md) documentation.
 
+### SBC Config Files
+
+Starting from DSF 3.5, a plugin may ship config files that the user is expected to edit. List them in `sbcConfigFiles` and they will not be overwritten when a newer version of the plugin is installed, nor removed when the files of the previous version are deleted during the upgrade.
+
+Each filename is given either relative to `0:/sys` (e.g. `motion.conf`) or relative to the virtual SD directory (e.g. `sys/motion.conf`). Drive prefixes as in `0:/sys/motion.conf` are not permitted. The files themselves are shipped in the `sd/` directory of the ZIP bundle like any other SD file.
+
+```
+  "sbcConfigFiles": [
+    "demoplugin.conf"
+  ]
+```
+
+### Automatic Restart
+
+Starting from DSF 3.5, set `sbcAutoRestart` to `true` to have DCS start the SBC executable again whenever its process terminates without having been stopped. Before each restart DCS waits for the time configured as `PluginAutoRestartInterval` in `/opt/dsf/conf/config.json`, which defaults to 2000 ms.
+
+### Start Notification
+
+Starting from DSF 3.7, set `sbcNotifyStarted` to `true` if your plugin needs to tell DSF when it has finished its own start-up. The plugin must then send the `NotifyPluginStarted` command once it is ready; until it does, `plugins.<id>.started` stays `false` and DCS waits for it while starting the plugins. This is useful if `dsf-config.g` relies on custom codes, because it guarantees that the code interceptors of the plugin are active before that file is run.
+
 ## SBC Permissions
 
 Starting from DSF 3.3, third-party plugins may be installed from the web interface.
@@ -140,6 +165,8 @@ DSF 3.2 introduces the following set of permissions:
 | writeGCodes | Write to `0:/gcodes` |
 | readMacros | Read from `0:/macros` |
 | writeMacros | Write to `0:/macros` |
+| readMenu | Read from `0:/menu` |
+| writeMenu | Write to `0:/menu` |
 | readSystem | Read from `0:/sys` |
 | writeSystem | Write to `0:/sys` |
 | readWeb | Read from `0:/www` |
