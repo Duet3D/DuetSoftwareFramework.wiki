@@ -33,11 +33,13 @@ Changed behaviour:
 
 Bug fixes:
 - A `config.json` written by DSF 3.7 left every file info filter empty, so `M36` returned no file information
+- `M997 S2` deadlocked when the update replaced only the RepRapFirmware package, because the firmware update codes from its package scripts waited for the plugin that was still performing the update
 - Too many queued `rr_model` requests could starve RepRapFirmware of output buffers, leading to intermittent DCS crashes
 - The SPI transfer loop kept spinning without exchanging anything after a lost connection, and bad responses during the header exchange were not handled
 - Matched file sync requests were never removed, so every following sync at the same file position deadlocked
 - A resume arriving while a file task was still draining towards its pause was silently discarded, and a job was treated as complete while the firmware was still executing its moves, so a late pause left an unrecoverable state
 - Plugin upgrades deleted the whole plugin directory, and plugin files on the virtual SD card were not removed on uninstall
+- The first plugin in the started-plugin list was not started again when the list carried a UTF-8 byte order mark, which is why DuetPiManagementPlugin stayed disabled after switching between the 3.6 and 3.7 package feeds
 - Stopping a root plugin killed its child processes, which could take down a package operation upgrading DSF itself
 - Object model enums were substituted into meta expressions by their CLR name, and substituted enum names were not escaped
 - Several object model definitions never matched what RepRapFirmware reports, so those values stayed empty or failed to parse: `move.kinematics.segmentation.minSegLength`, filament monitor sensitivity and calibration factor, current loop and ADS131 channel 0 sensor types, DueX driver sensors and the `initFailed` network state
