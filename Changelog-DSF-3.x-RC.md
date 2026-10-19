@@ -34,6 +34,7 @@ Changed behaviour:
 Bug fixes:
 - A `config.json` written by DSF 3.7 left every file info filter empty, so `M36` returned no file information
 - `M997 S2` deadlocked when the update replaced only the RepRapFirmware package, because the firmware update codes from its package scripts waited for the plugin that was still performing the update
+- `M997 S2` reported a successful update as an error, because the message type was taken from whether the install script printed anything instead of from its exit code, and a failed unattended upgrade was not reported at all
 - Too many queued `rr_model` requests could starve RepRapFirmware of output buffers, leading to intermittent DCS crashes
 - The SPI transfer loop kept spinning without exchanging anything after a lost connection, and bad responses during the header exchange were not handled
 - Matched file sync requests were never removed, so every following sync at the same file position deadlocked
