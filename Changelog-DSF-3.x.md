@@ -167,6 +167,7 @@ Bug fixes:
 - `M122`, `M408` and `M409` replies span several data transfers, so a message box or macro request could overtake them and complete the wrong code
 - Codes sent with the `Unbuffered` flag blocked their code channel for good, and an unbuffered code like `M122` or `M409` sent while a macro was about to start a nested macro deadlocked the channel until `M112`
 - A job file starting another print with `M23`, `M32` or `M37` deadlocked at the end of the file until an emergency stop
+- `rr_delete` ignored the `recursive` parameter, so non-empty directories could not be deleted
 
 Version 3.6.3 (changes since 3.6.2)
 =============
