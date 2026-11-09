@@ -102,7 +102,7 @@ Compatible versions:
 - DuetWebControl 3.6.4
 
 Upgrade notes:
-- The default `config.json` gained `ObjectHeightFilters`, two more `NumLayersFilters` patterns and a bigger `FileInfoReadLimitFooter`, and its layer count patterns are anchored to the start of the line now. An unmodified `config.json` is updated automatically, but installations with a modified `config.json` keep their own copy, so apply the same changes by hand there
+- An unmodified `config.json` is updated automatically. A modified one keeps its own `NumLayersFilters` and `FileInfoReadLimitFooter`, so the new layer count patterns (now anchored to the start of the line) and the bigger 400 KiB footer read limit apply only after updating these two settings by hand. The new `ObjectHeightFilters` setting takes effect without changes
 
 New features:
 - Added support for the `skip` meta keyword
