@@ -1,3 +1,13 @@
+Version 3.6.5 (in preparation, changes since 3.6.4)
+=============
+
+Compatible versions:
+- RepRapFirmware 3.6.5
+- DuetWebControl 3.6.5
+
+Changed behaviour:
+- `M559` and `M560` sent via DSF are rejected with a clear error message, because the file data cannot follow a code sent via DSF. They remain usable on USB and serial inputs of the main board
+
 Version 3.6.4-rc.1 (changes since 3.6.3)
 =============
 
