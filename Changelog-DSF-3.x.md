@@ -26,6 +26,7 @@ Changed behaviour:
 
 Bug fixes:
 - Unbuffered codes like `M122` and `M409` could deadlock a nested macro when they had to wait for it
+- When a code stream connection was closed during an `M28` upload, the file stayed open and the codes of the next connection on that channel were written to it. The upload is now abandoned and the partial file deleted
 - `M99` closing a macro file was cancelled instead of being completed
 - `M409` reported `{}` instead of `null` for keys that do not exist, and dictionaries were reported in full beyond the requested depth
 - `M997 S2` deadlocked when only RepRapFirmware was updated
