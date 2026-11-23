@@ -33,7 +33,7 @@ Once this object has been received, the client is supposed to either close the c
 }
 ```
 
-where `mode` can be either `Command`, `Intercept`, or `Subscribe` (see [docs](https://duet3d.github.io/DuetSoftwareFramework/api/DuetAPI.Connection.ConnectionMode.html)). This is then acknowledged by the server:
+where `mode` can be either `Command`, `Intercept`, `Subscribe`, or `CodeStream` (see [docs](https://duet3d.github.io/DuetSoftwareFramework/api/DuetAPI.Connection.ConnectionMode.html)). This is then acknowledged by the server:
 
 ```
 {
@@ -199,6 +199,42 @@ In order to flag the readiness for processing more data, the client sends back
 ```
 
 After that, the (partial) machine model is sent back to the client when needed.
+
+## Code Stream Mode
+
+In this mode the connection behaves like a serial port of the machine: the client sends G/M/T-codes as plain text lines and receives the replies as plain text. No JSON objects are exchanged after the init message. This is the mode the `CodeStream` tool and Telnet-style clients use.
+
+To enter this mode, send
+
+```
+{
+    "mode": "CodeStream",
+    "version": 13,
+    "channel": "SBC",
+    "bufferSize": 32
+}
+```
+
+where `channel` is the [code channel](https://duet3d.github.io/DuetSoftwareFramework/api/DuetAPI.CodeChannel.html) the codes are executed on and `bufferSize` is the maximum number of codes that may be executed at the same time (1 to 256). Codes are executed asynchronously, so a client does not have to wait for a reply before it sends the next line, but replies are still sent in the order of the codes.
+
+Lines may end with LF, CR or CR LF. Messages that are addressed to the chosen channel are written to the connection as well. If the channel emulates Marlin (`M555 P2`), every reply is followed by `ok` like on a serial port.
+
+### File uploads
+
+As of DSF 3.7.1, files can be uploaded over a code stream connection with `M559` and `M560`, in the same way as on a USB or serial port of RepRapFirmware:
+
+1. Send `M559 P"filename" S<size> C<crc32>`. `M559` stores files without a path in the system directory, `M560` in the web directory. `S` and `C` are optional.
+2. Wait for the reply `Writing to file: filename`. If the reply is an error, the file could not be opened and nothing must be sent.
+3. Send the file content as raw bytes. With `S` exactly that many bytes are taken. Without it, or with `S0`, the content must be followed by the string `<!-- **EoF** -->`, which cannot occur in the file itself.
+4. When the file is complete, the reply is `Done saving file.` if the channel emulates Marlin and an empty line otherwise.
+
+`C` is the CRC-32 of the file as reported by `M38`, given as a decimal number or as a hex number in curly brackets (`C{0x9abcdef0}`). If it is present and not zero, the file is checked after it has been received.
+
+The content is written to a temporary file first. An existing file is only replaced when the upload is complete and the checksum is correct; on a wrong checksum, a write error or a closed connection the temporary file is deleted and the existing file is kept. Once `Writing to file` has been sent, the announced content is always taken from the connection, so the lines that follow an upload are processed as codes even if the upload failed.
+
+End the `M559` or `M560` line with LF or CR LF. `M559` and `M560` cannot be used in command mode, because the file content cannot follow the code there.
+
+Text files can be uploaded with `M28` and `M29` as well. If a code stream connection is closed between `M28` and `M29`, the upload is abandoned and the partial file is deleted (DSF 3.7.1 and later).
 
 ## Custom HTTP endpoints
 
