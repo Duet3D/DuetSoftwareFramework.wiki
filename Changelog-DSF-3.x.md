@@ -41,7 +41,7 @@ Bug fixes:
 - Numeric object model enums were quoted in expressions
 - The SPI transfer loop kept spinning after a lost connection
 - The job file name stayed in the object model after a job had ended
-- A job aborted by the firmware could be reported as finished
+- A job aborted by the firmware, or cancelled by a request to abort all its files, could be reported as finished
 - `launch-dwc` could leave the taskbar over DWC on labwc
 - The IPC permission check granted every command and connection mode to every client, so plugins could use commands that the permissions in their manifest do not cover
 - The `InvalidateChannel` command was refused as unsupported

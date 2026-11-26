@@ -5,8 +5,20 @@ Compatible versions:
 - RepRapFirmware 3.6.5
 - DuetWebControl 3.6.5
 
+API changes:
+- `InstallSystemPackage` and `UninstallSystemPackage` require the `ServicePlugins` permission instead of `SuperUser`. They remain disabled unless `RootPluginSupport` is set
+- Codes sent with the `Code` command or returned by a code interceptor with `Rewrite` are checked for the limits of the code parser, 255 characters of keyword argument and 255 parameters. A `Code` command beyond them fails with a `CodeParserException`, and a rewritten code beyond them ends the intercepted code with that error
+
 Changed behaviour:
 - `M559` and `M560` sent via DSF are rejected with a clear error message, because the file data cannot follow a code sent via DSF. They remain usable on USB and serial inputs of the main board
+
+Bug fixes:
+- The IPC permission check granted every command and connection mode to every client, so plugins could use commands that the permissions in their manifest do not cover
+- The `InvalidateChannel` command was refused as unsupported
+- Deeply nested expressions terminated DCS with a stack overflow. They are rejected with `Expression nesting too deep` now
+- After an emergency stop or after the codes of a channel had been cancelled, every later code sent on an open code stream connection was cancelled without a reply
+- When a code stream connection was closed during an `M28` upload, the file stayed open and the codes of the next connection on that channel were written to it. The upload is now abandoned and the partial file deleted
+- A job aborted by the firmware, or cancelled by a request to abort all its files, could be reported as finished
 
 Version 3.6.4-rc.1 (changes since 3.6.3)
 =============
