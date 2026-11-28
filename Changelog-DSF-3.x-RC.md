@@ -92,6 +92,9 @@ Bug fixes:
 - After an emergency stop or after the codes of a channel had been cancelled, every later code sent on an open code stream connection was cancelled without a reply
 - When a code stream connection was closed during an `M28` upload, the file stayed open and the codes of the next connection on that channel were written to it. The upload is now abandoned and the partial file deleted
 - A job aborted by the firmware, or cancelled by a request to abort all its files, could be reported as finished
+- A job that was paused again while it waited to be resumed ran to its end without sending any further codes
+- A pause during `M606 S1` kept the second job file from being started, and a job paused before its first code had been executed went back to the start of the file
+- `M24`, `M32` and `M37` from a macro that was aborted right after them, e.g. by `M99`, could leave the job waiting
 
 Version 3.6.4-rc.1 (changes since 3.6.3)
 =============

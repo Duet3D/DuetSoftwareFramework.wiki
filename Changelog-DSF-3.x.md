@@ -29,6 +29,10 @@ Changed behaviour:
 - Deleting the root directory of a volume is refused by `M472`, by the HTTP delete requests and by delete requests from the firmware
 - `vector()` and array concatenation are limited to 255 elements like in the firmware, and the conversion of nested arrays to a string is limited to 65535 characters
 - `M112` is only completed once the emergency stop has been sent to the firmware
+- A meta command or a `G0` to `G3` move that fails in a job file or macro aborts the job and all running macros of that input, as RepRapFirmware does in standalone mode. Before, a job carried on and a macro could still execute the lines that followed
+- `echo` and string concatenation write arrays in square brackets like RepRapFirmware does, e.g. `[1,2,3]`
+- File lists returned by `M20` and by the HTTP file list requests are sorted by name
+- Obsolete object model fields that DSF evaluates itself are reported with the same warning as those evaluated by the firmware
 
 Bug fixes:
 - Unbuffered codes like `M122` and `M409` could deadlock a nested macro when they had to wait for it
@@ -70,6 +74,15 @@ Bug fixes:
 - `abs()` and `mod()` failed with an internal error for the lowest integer
 - A hexadecimal literal too large for 64 bits and an exponent without digits failed with an internal error instead of a parse error
 - Parameter values out of range failed with an internal error instead of being reported as invalid
+- A job that was paused again while it waited to be resumed ran to its end without sending any further codes
+- A code from a macro that was aborted while the code completed, e.g. by a following `M99`, was not processed as executed, so `M24` from such a macro could leave the job paused
+- A pause during `M606 S1` kept the second job file from being started, and a job paused before its first code had been executed went back to the start of the file
+- `job.filePosition` of a job paused by `M226` or `M600` was the position of that code instead of the one after it
+- `skip` executed the rest of its line as another code
+- Flow control keywords sent from a console, `fileread()` of a missing file and codes that are not supported in SBC mode like `M22` and `M998` failed with an internal error instead of an error reply
+- `echo` failed to split its arguments after an empty string
+- `M30` reported success for a file that does not exist, `M36.1` and `M36.2` without a file name returned the information of the job file, and `M38` did not accept an unquoted file name
+- `M586.4` accepted empty strings
 
 Version 3.7.0 (changes since 3.6.3)
 =============
