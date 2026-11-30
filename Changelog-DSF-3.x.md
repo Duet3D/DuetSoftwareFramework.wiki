@@ -20,6 +20,8 @@ API changes:
 Changed behaviour:
 - `M409` is answered from the object model of DSF once it has been fully updated; array lengths, indexed keys, `M409 R1` and keys that cannot be resolved are still passed on to the firmware
 - `M409` without a key reports only the first level like RepRapFirmware does
+- Object model queries for live values only (flag `f`) leave the entries of unused input channels in `inputs[]` empty like RepRapFirmware does
+- The default value of `inputs[].state` is `unused` instead of `idle`
 - `M122` is executed unbuffered so that a message box or macro request cannot overtake its reply
 - `M24` without a selected job and `M0`/`M1`/`M2` on a held job are passed to the firmware instead of being rejected, and a held machine counts as printing for SBC triggers while a job file is loaded
 - Unexpected replies from the firmware are always reported together with their message flags instead of being suppressed after codes have been cancelled
