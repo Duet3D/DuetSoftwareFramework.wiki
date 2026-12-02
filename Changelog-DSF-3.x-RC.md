@@ -94,6 +94,7 @@ Changed behaviour:
 
 Bug fixes:
 - A plugin whose installation failed, e.g. because a package or Python dependency could not be installed, left its files behind and could not be uninstalled. Failed installations are rolled back now
+- Uninstalling a plugin with super-user permissions left its files on the virtual SD card behind unless the plugin services had been restarted since its installation
 - The IPC permission check granted every command and connection mode to every client, so plugins could use commands that the permissions in their manifest do not cover
 - The `InvalidateChannel` command was refused as unsupported
 - Deeply nested expressions terminated DCS with a stack overflow. They are rejected with `Expression nesting too deep` now
