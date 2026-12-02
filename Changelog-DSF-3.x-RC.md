@@ -80,12 +80,17 @@ Compatible versions:
 - RepRapFirmware 3.6.5
 - DuetWebControl 3.6.5
 
+New features:
+- Added `sbcMaskedUnits` to the plugin manifest for systemd units that the package dependencies of a plugin bring along and that must not run, e.g. `motion.service`. Only units that do not exist before the plugin is installed are masked, and they are unmasked again when the last plugin listing them is uninstalled
+
 API changes:
 - `InstallSystemPackage` and `UninstallSystemPackage` require the `ServicePlugins` permission instead of `SuperUser`. They remain disabled unless `RootPluginSupport` is set
 - Codes sent with the `Code` command or returned by a code interceptor with `Rewrite` are checked for the limits of the code parser, 255 characters of keyword argument and 255 parameters. A `Code` command beyond them fails with a `CodeParserException`, and a rewritten code beyond them ends the intercepted code with that error
 
 Changed behaviour:
 - `M559` and `M560` sent via DSF are rejected with a clear error message, because the file data cannot follow a code sent via DSF. They remain usable on USB and serial inputs of the main board
+- Updated pipInstall2 to v2.4.2 (thanks stuartofmt). An existing virtual environment of a plugin is reused, and packages that are no longer needed are removed from it
+- The plugin service sends SIGTERM to a running Python package installation when it shuts down, so that the installer can clean up after itself
 
 Bug fixes:
 - The IPC permission check granted every command and connection mode to every client, so plugins could use commands that the permissions in their manifest do not cover
