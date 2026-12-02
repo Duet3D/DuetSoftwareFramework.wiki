@@ -41,6 +41,7 @@ Changed behaviour:
 
 Bug fixes:
 - A plugin service that was restarted on its own could not reconnect until DCS was restarted
+- A plugin whose installation failed, e.g. because a package or Python dependency could not be installed, left its files behind and could not be uninstalled. Failed installations are rolled back now
 - Unbuffered codes like `M122` and `M409` could deadlock a nested macro when they had to wait for it
 - When a code stream connection was closed during an `M28` upload, the file stayed open and the codes of the next connection on that channel were written to it. The upload is now abandoned and the partial file deleted
 - `M99` closing a macro file was cancelled instead of being completed

@@ -93,6 +93,7 @@ Changed behaviour:
 - The plugin service sends SIGTERM to a running Python package installation when it shuts down, so that the installer can clean up after itself
 
 Bug fixes:
+- A plugin whose installation failed, e.g. because a package or Python dependency could not be installed, left its files behind and could not be uninstalled. Failed installations are rolled back now
 - The IPC permission check granted every command and connection mode to every client, so plugins could use commands that the permissions in their manifest do not cover
 - The `InvalidateChannel` command was refused as unsupported
 - Deeply nested expressions terminated DCS with a stack overflow. They are rejected with `Expression nesting too deep` now
