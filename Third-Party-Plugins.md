@@ -60,6 +60,7 @@ Every plugin must provide a `plugin.json` in the root of its ZIP bundle. It may 
   "sbcPermissions": [],
   "sbcConfigFiles": [],
   "sbcPackageDependencies": [],
+  "sbcMaskedUnits": [],
   "sbcPythonDependencies": [],
   "sbcPluginDependencies": [],
   "rrfVersion": null,
@@ -73,7 +74,7 @@ where unused attributes may be omitted. Values for `id`, `name`, and `author` mu
 
 `sbcExecutable` and the filenames in `sbcExtraExecutables` are relative to the `dsf/` directory and must not contain `..`. A plugin may ship different binaries per architecture in subdirectories of `dsf/`, in which case the filenames are looked up there as well. Supported architectures are `arm`, `arm64`, `x86` and `x86_64`.
 
-`sbcConfigFiles` and `sbcAutoRestart` have been introduced with DSF 3.5, `sbcNotifyStarted` with DSF 3.7, and `sbcPythonDependencies` with DSF 3.4.
+`sbcConfigFiles` and `sbcAutoRestart` have been introduced with DSF 3.5, `sbcNotifyStarted` with DSF 3.7, `sbcPythonDependencies` with DSF 3.4, and `sbcMaskedUnits` with DSF 3.6.5 and 3.7.1. Older versions ignore attributes they do not know.
 
 See the [PluginManifest](https://duet3d.github.io/DuetSoftwareFramework/api/DuetAPI.ObjectModel.PluginManifest.html#properties) class documentation for further information about the provided fields.
 
@@ -92,6 +93,19 @@ In case your plugin needs one or more plugins to be loaded first, you can specif
 ### SBC Dependencies
 
 Like for DWC, dependencies to other plugins may be defined for SBC components. Specify the ID(s) of required plugin(s) in `sbcPluginDependencies` to ensure they are started before your plugin. In addition, package dependencies from `apt` can be specified in the `sbcPackageDependencies` list. These packages are attempted to be installed as part of the plugin installation routine.
+
+Some packages ship a systemd service that starts on its own and then holds the device or port your plugin wants to use (the `motion` package does this with `motion.service`). List such units in `sbcMaskedUnits` to keep them from running:
+
+```
+  "sbcPackageDependencies": ["motion"],
+  "sbcMaskedUnits": ["motion.service"]
+```
+
+- Units must be given by their full name (`motion.service`, not `motion`) and `sbcPackageDependencies` must not be empty.
+- A unit is only masked if it does not exist on the system before the plugin is installed. If the package is installed already, its unit is left alone, so a plugin can never turn off a service that is in use. In that case the user has to mask the unit manually (`sudo systemctl mask --now motion.service`).
+- The unit is masked before the packages are installed, so it is never started. If none of the installed packages provides the unit, it is unmasked again.
+- The unit is unmasked when the plugin is uninstalled, or when the installation fails. If several plugins list the same unit, it stays masked until the last of them is uninstalled.
+- This applies to plugins installed as ZIP files. Plugins installed as Debian packages have their dependencies installed by `dpkg`, which does not mask anything.
 
 ### SBC Python Dependencies
 
