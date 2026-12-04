@@ -96,6 +96,10 @@ Bug fixes:
 - No code was sent on any channel after an emergency stop until DCS was restarted when RepRapFirmware had no codes left to process
 - A flush could return before a code that had just been queued was processed. In a macro, a variable declared right before a `while` loop could then be added to the loop block and deleted after its first iteration
 - `M38` failed with an internal error for a path that escapes its volume
+- A job file starting another print with `M23`, `M32` or `M37` deadlocked at the end of the file until an emergency stop
+- Errors in `M581.1` expressions that refer to SBC fields were only written to the journal. `M581.1` fails now when its expression cannot be evaluated, and a trigger whose expression fails later is disabled with an error message as in RepRapFirmware
+- `M997 S2` reported success when packages were kept back. It lists them in a warning now
+- DuetPiManagementPlugin could stay stopped after an update with `M997 S2` when it lost the race against the restart of DCS
 
 Version 3.7.0 (changes since 3.6.3)
 =============

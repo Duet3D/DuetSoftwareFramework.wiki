@@ -72,6 +72,7 @@ Bug fixes:
 - `abs()` and `mod()` failed with an internal error for the lowest integer
 - A hexadecimal literal too large for 64 bits and an exponent without digits failed with an internal error instead of a parse error
 - Parameter values out of range failed with an internal error instead of being reported as invalid
+- A job file starting another print with `M23`, `M32` or `M37` deadlocked at the end of the file until an emergency stop
 
 Version 3.6.5 (in preparation, changes since 3.6.4)
 =============
