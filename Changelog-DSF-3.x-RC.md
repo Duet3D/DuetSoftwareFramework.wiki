@@ -89,6 +89,8 @@ API changes:
 
 Changed behaviour:
 - `M559` and `M560` sent via DSF are rejected with a clear error message, because the file data cannot follow a code sent via DSF. They remain usable on USB and serial inputs of the main board
+- Deleting the root directory of a volume is refused by `M472`, by the HTTP delete requests and by delete requests from the firmware
+- `M112` is only completed once the emergency stop has been sent to the firmware
 - Updated pipInstall2 to v2.4.2 (thanks stuartofmt). An existing virtual environment of a plugin is reused, and packages that are no longer needed are removed from it
 - The plugin service sends SIGTERM to a running Python package installation when it shuts down, so that the installer can clean up after itself
 
@@ -104,6 +106,24 @@ Bug fixes:
 - A job that was paused again while it waited to be resumed ran to its end without sending any further codes
 - A pause during `M606 S1` kept the second job file from being started, and a job paused before its first code had been executed went back to the start of the file
 - `M24`, `M32` and `M37` from a macro that was aborted right after them, e.g. by `M99`, could leave the job waiting
+- An emergency stop could get lost and terminate DCS when a macro file finished at the same time
+- No code was sent on any channel after an emergency stop until DCS was restarted when RepRapFirmware had no codes left to process
+- A code that failed in a processing stage was never completed and blocked its channel, e.g. `M122 P{0}`
+- Code interceptors of the executed stage with auto-flush blocked their channel, and wildcard filters threw an exception for codes shorter than the filter
+- A flush could return before a code that had just been queued was processed. In a macro, a variable declared right before a `while` loop could then be added to the loop block and deleted after its first iteration
+- `M23`, `M32` and `M37` could deadlock while waiting for the print file info to be sent, and `M606 S1` could deadlock while a job was being aborted
+- Variables declared in a block of a macro file were not deleted at the end of that block. In job files they are hidden at the end of their block and restored when a pause rewinds into it
+- Result variables of `M260` and `M261` were not removed with their block when the block had been read to its end before the code ran
+- `skip` executed the rest of its line as another code
+- Codes that are not supported in SBC mode like `M22` and `M998` failed with an internal error and aborted the macro that ran them. They report a warning now
+- File paths with `..` segments could resolve outside the root directory of their volume
+- A line feed after the drive prefix truncated the resolved file path
+- `M38` failed with an internal error for a path that escapes its volume
+- `M997` flashed empty firmware files and did not unpack UF2 files with an upper-case extension
+- Strings with incomplete UTF-8 sequences and float values rounded beyond the float range made the object model unserializable
+- The SPI link never recovered when RepRapFirmware restarted while DCS was running
+- A packet running past the end of an SPI transfer was read from the data of an earlier transfer
+- The whole transfer was restarted when only DSF had received bad data from RepRapFirmware
 
 Version 3.6.4-rc.1 (changes since 3.6.3)
 =============

@@ -38,6 +38,8 @@ Changed behaviour:
 - Obsolete object model fields that DSF evaluates itself are reported with the same warning as those evaluated by the firmware
 - Updated pipInstall2 to v2.4.2 (thanks stuartofmt). An existing virtual environment of a plugin is reused, and packages that are no longer needed are removed from it
 - The plugin service sends SIGTERM to a running Python package installation when it shuts down, so that the installer can clean up after itself
+- Start-up errors of GPIO, SPI and USB devices are reported without a stack trace
+- Releases come with one software BOM per architecture that complies with BSI TR-03183-2 and lists every delivered file with its SHA-512 hash and origin
 
 Bug fixes:
 - A plugin service that was restarted on its own could not reconnect until DCS was restarted
@@ -91,6 +93,9 @@ Bug fixes:
 - `echo` failed to split its arguments after an empty string
 - `M30` reported success for a file that does not exist, `M36.1` and `M36.2` without a file name returned the information of the job file, and `M38` did not accept an unquoted file name
 - `M586.4` accepted empty strings
+- No code was sent on any channel after an emergency stop until DCS was restarted when RepRapFirmware had no codes left to process
+- A flush could return before a code that had just been queued was processed. In a macro, a variable declared right before a `while` loop could then be added to the loop block and deleted after its first iteration
+- `M38` failed with an internal error for a path that escapes its volume
 
 Version 3.7.0 (changes since 3.6.3)
 =============
