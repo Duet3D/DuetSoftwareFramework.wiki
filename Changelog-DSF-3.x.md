@@ -19,87 +19,52 @@ API changes:
 - Codes sent with the `Code` command or returned by a code interceptor with `Rewrite` are checked for the limits of the code parser, 255 characters of keyword argument and 255 parameters. A `Code` command beyond them fails with a `CodeParserException`, and a rewritten code beyond them ends the intercepted code with that error
 
 Changed behaviour:
-- `M409` is answered from the object model of DSF once it has been fully updated; array lengths, indexed keys, `M409 R1` and keys that cannot be resolved are still passed on to the firmware
-- `M409` without a key reports only the first level like RepRapFirmware does
-- Object model queries for live values only (flag `f`) leave the entries of unused input channels in `inputs[]` empty like RepRapFirmware does
-- The default value of `inputs[].state` is `unused` instead of `idle`
-- `M122` is executed unbuffered so that a message box or macro request cannot overtake its reply
+- `M409` is answered from the object model of DSF once it has been fully updated, and without a key it reports only the first level like RepRapFirmware does. Array lengths, indexed keys, `M409 R1` and keys that cannot be resolved are still passed on to the firmware
+- Object model queries for live values only (flag `f`) leave the entries of unused input channels in `inputs[]` empty, and `inputs[].state` defaults to `unused` instead of `idle`, like in RepRapFirmware
+- `M122` is executed unbuffered so that a message box or macro request cannot overtake its reply, and `M112` is only completed once the emergency stop has been sent to the firmware
 - `M24` without a selected job and `M0`/`M1`/`M2` on a held job are passed to the firmware instead of being rejected, and a held machine counts as printing for SBC triggers while a job file is loaded
+- A meta command or a `G0` to `G3` move that fails in a job file or macro aborts the job and all running macros of that input, as RepRapFirmware does in standalone mode. Before, a job carried on and a macro could still execute the lines that followed
+- `vector()` and array concatenation are limited to 255 elements and nested arrays converted to a string to 65535 characters, and `echo` and string concatenation write arrays in square brackets, e.g. `[1,2,3]`, like in RepRapFirmware
+- Obsolete object model fields that DSF evaluates itself are reported with the same warning as those evaluated by the firmware
 - Unexpected replies from the firmware are always reported together with their message flags instead of being suppressed after codes have been cancelled
-- Expansion board updates wait for the board to report the new firmware version instead of waiting for the machine status to change
-- Reduced the log level of the icon thumbnail parser
 - `M559` and `M560` sent in any other way than over a code stream connection are rejected with a clear error message, because the file data cannot follow the code there
 - Deleting the root directory of a volume is refused by `M472`, by the HTTP delete requests and by delete requests from the firmware
-- `vector()` and array concatenation are limited to 255 elements like in the firmware, and the conversion of nested arrays to a string is limited to 65535 characters
-- `M112` is only completed once the emergency stop has been sent to the firmware
-- A meta command or a `G0` to `G3` move that fails in a job file or macro aborts the job and all running macros of that input, as RepRapFirmware does in standalone mode. Before, a job carried on and a macro could still execute the lines that followed
-- `echo` and string concatenation write arrays in square brackets like RepRapFirmware does, e.g. `[1,2,3]`
 - File lists returned by `M20` and by the HTTP file list requests are sorted by name
-- Obsolete object model fields that DSF evaluates itself are reported with the same warning as those evaluated by the firmware
-- Updated pipInstall2 to v2.4.2 (thanks stuartofmt). An existing virtual environment of a plugin is reused, and packages that are no longer needed are removed from it
-- The plugin service sends SIGTERM to a running Python package installation when it shuts down, so that the installer can clean up after itself
+- Expansion board updates wait for the board to report the new firmware version instead of waiting for the machine status to change
+- Updated pipInstall2 to v2.4.2 (thanks stuartofmt), which reuses an existing virtual environment of a plugin and removes packages that are no longer needed. The plugin service sends SIGTERM to a running Python package installation when it shuts down, so that the installer can clean up after itself
 - Start-up errors of GPIO, SPI and USB devices are reported without a stack trace
 - Releases come with one software BOM per architecture that complies with BSI TR-03183-2 and lists every delivered file with its SHA-512 hash and origin
 
 Bug fixes:
 - A plugin service that was restarted on its own could not reconnect until DCS was restarted
 - A plugin whose installation failed, e.g. because a package or Python dependency could not be installed, left its files behind and could not be uninstalled. Failed installations are rolled back now
-- Uninstalling a plugin with super-user permissions left its files on the virtual SD card behind unless the plugin services had been restarted since its installation
-- Unbuffered codes like `M122` and `M409` could deadlock a nested macro when they had to wait for it
-- When a code stream connection was closed during an `M28` upload, the file stayed open and the codes of the next connection on that channel were written to it. The upload is now abandoned and the partial file deleted
-- `M99` closing a macro file was cancelled instead of being completed
-- `M409` reported `{}` instead of `null` for keys that do not exist, and dictionaries were reported in full beyond the requested depth
-- `M997 S2` deadlocked when only RepRapFirmware was updated
-- Plugin upgrades deleted the whole plugin directory, and plugin files on the virtual SD card were not removed when a plugin was uninstalled
-- Plugins were not started when `plugins.txt` started with a byte order mark
-- Numeric object model enums were quoted in expressions
-- The SPI transfer loop kept spinning after a lost connection
-- The job file name stayed in the object model after a job had ended
-- A job aborted by the firmware, or cancelled by a request to abort all its files, could be reported as finished
-- `launch-dwc` could leave the taskbar over DWC on labwc
-- The IPC permission check granted every command and connection mode to every client, so plugins could use commands that the permissions in their manifest do not cover
-- The `InvalidateChannel` command was refused as unsupported
-- Code interceptors of the executed stage with auto-flush blocked their channel, and wildcard filters threw an exception for codes shorter than the filter
-- A code that failed in a processing stage was never completed and blocked its channel, e.g. `M122 P{0}`
-- An emergency stop could get lost and terminate DCS when a macro file finished at the same time, and it was not sent again when the USB transfer carrying it failed
-- SBC triggers 0 and 1 ran `trigger0.g` and `trigger1.g` instead of performing an emergency stop and pausing the print
-- `M23`, `M32` and `M37` could deadlock while waiting for the print file info to be sent, and `M606 S1` could deadlock while a job was being aborted
+- Plugin upgrades deleted the whole plugin directory, and uninstalling a plugin left its files on the virtual SD card behind, for plugins with super-user permissions also its web interface files
+- Plugins were not started when `plugins.txt` started with a byte order mark, and DuetPiManagementPlugin could stay stopped after an update with `M997 S2` when its start lost the race against the restart of DCS
+- The IPC permission check granted every command and connection mode to every client, so plugins could use commands that the permissions in their manifest do not cover, and the `InvalidateChannel` command was refused as unsupported
+- `M997 S2` deadlocked when only RepRapFirmware was updated and reported success when packages were kept back, which it lists in a warning now
 - `M997` flashed empty firmware files and did not unpack UF2 files with an upper-case extension
-- A line feed after the drive prefix truncated the resolved file path
-- Strings with incomplete UTF-8 sequences and float values rounded beyond the float range made the object model unserializable
-- Variables declared in a block of a macro file were not deleted at the end of that block. In job files they are hidden at the end of their block and restored when a pause rewinds into it
-- Result variables of `M260` and `M261` were not removed with their block when the block had been read to its end before the code ran
-- Codes of a job or macro that were still waiting were not cancelled by a pause or abort
-- The SPI link never recovered when RepRapFirmware restarted while DCS was running
-- A packet running past the end of an SPI transfer was read from the data of an earlier transfer
-- The whole transfer was restarted when only DSF had received bad data from RepRapFirmware
-- Resend requests over USB looked up the packet in the wrong transfer buffer, and new packets could overtake resent ones
-- Deeply nested expressions terminated DCS with a stack overflow. They are rejected with `Expression nesting too deep` now
-- Very long tokens in expressions and in `set`, `var` and `global` commands took quadratic time to process
-- Comparing two character values in an expression failed with an error
-- An out-of-range index into a string or array threw an error even in a part of an expression that is not evaluated
-- The `#` operator was ignored when applied to a named constant
-- `sbc.uptime` could not be used in arithmetic or comparisons
-- `floor()`, `ceil()`, `round()` and `pow()` returned a wrong integer when the result was exactly 2147483648
-- `abs()` and `mod()` failed with an internal error for the lowest integer
-- A hexadecimal literal too large for 64 bits and an exponent without digits failed with an internal error instead of a parse error
-- Parameter values out of range failed with an internal error instead of being reported as invalid
-- A job that was paused again while it waited to be resumed ran to its end without sending any further codes
-- A code from a macro that was aborted while the code completed, e.g. by a following `M99`, was not processed as executed, so `M24` from such a macro could leave the job paused
-- A pause during `M606 S1` kept the second job file from being started, and a job paused before its first code had been executed went back to the start of the file
-- `job.filePosition` of a job paused by `M226` or `M600` was the position of that code instead of the one after it
-- `skip` executed the rest of its line as another code
-- Flow control keywords sent from a console, `fileread()` of a missing file and codes that are not supported in SBC mode like `M22` and `M998` failed with an internal error instead of an error reply
-- `echo` failed to split its arguments after an empty string
-- `M30` reported success for a file that does not exist, `M36.1` and `M36.2` without a file name returned the information of the job file, and `M38` did not accept an unquoted file name
-- `M586.4` accepted empty strings
-- No code was sent on any channel after an emergency stop until DCS was restarted when RepRapFirmware had no codes left to process
+- `launch-dwc` could leave the taskbar over DWC on labwc
+- Code interceptors of the executed stage with auto-flush blocked their channel, wildcard filters threw an exception for codes shorter than the filter, and a code that failed in a processing stage, e.g. `M122 P{0}`, was never completed and blocked its channel
+- `M99` closing a macro file was cancelled instead of being completed, and codes of a job or macro that were still waiting were not cancelled by a pause or abort
 - A flush could return before a code that had just been queued was processed. In a macro, a variable declared right before a `while` loop could then be added to the loop block and deleted after its first iteration
-- `M38` failed with an internal error for a path that escapes its volume
-- A job file starting another print with `M23`, `M32` or `M37` deadlocked at the end of the file until an emergency stop
-- Errors in `M581.1` expressions that refer to SBC fields were only written to the journal. `M581.1` fails now when its expression cannot be evaluated, and a trigger whose expression fails later is disabled with an error message as in RepRapFirmware
-- `M997 S2` reported success when packages were kept back. It lists them in a warning now
-- DuetPiManagementPlugin could stay stopped after an update with `M997 S2` when it lost the race against the restart of DCS
+- When a code stream connection was closed during an `M28` upload, the file stayed open and the codes of the next connection on that channel were written to it. The upload is now abandoned and the partial file deleted
+- An emergency stop could get lost and terminate DCS when a macro file finished at the same time, it was not sent again when the USB transfer carrying it failed, and afterwards no code was sent on any channel until DCS was restarted when RepRapFirmware had no codes left to process
+- SBC triggers 0 and 1 ran `trigger0.g` and `trigger1.g` instead of performing an emergency stop and pausing the print, and errors in `M581.1` expressions that refer to SBC fields were only written to the journal. `M581.1` fails now when its expression cannot be evaluated, and a trigger whose expression fails later is disabled with an error message as in RepRapFirmware
+- The job file name stayed in the object model after a job had ended, and a job aborted by the firmware, or cancelled by a request to abort all its files, could be reported as finished
+- `M23`, `M32` and `M37` could deadlock while waiting for the print file info to be sent, a job file starting another print with them deadlocked at its end until an emergency stop, and `M606 S1` could deadlock while a job was being aborted
+- A job that was paused again while it waited to be resumed ran to its end without sending any further codes, a job paused before its first code had been executed went back to the start of the file, and `job.filePosition` of a job paused by `M226` or `M600` was the position of that code instead of the one after it
+- Variables declared in a block of a macro file were not deleted at the end of that block, and result variables of `M260` and `M261` were not removed with their block when it had been read to its end before the code ran. In job files block variables are hidden at the end of their block and restored when a pause rewinds into it
+- A line feed after the drive prefix truncated the resolved file path
+- `M30` reported success for a file that does not exist, `M36.1` and `M36.2` without a file name returned the information of the job file, and `M38` did not accept an unquoted file name and failed with an internal error for a path that escapes its volume
+- `M409` reported `{}` instead of `null` for keys that do not exist, and dictionaries were reported in full beyond the requested depth
+- Strings with incomplete UTF-8 sequences and float values rounded beyond the float range made the object model unserializable
+- The SPI link never recovered when RepRapFirmware restarted while DCS was running, its transfer loop kept spinning after a lost connection, and the whole transfer was restarted when only DSF had received bad data from RepRapFirmware
+- A packet running past the end of an SPI or USB transfer was read from the data of an earlier transfer, and resend requests over USB looked up the packet in the wrong transfer buffer, so new packets could overtake resent ones
+- Deeply nested expressions terminated DCS with a stack overflow and are rejected with `Expression nesting too deep` now, and very long tokens in expressions and in `set`, `var` and `global` commands took quadratic time to process
+- Several expressions failed or gave wrong results: comparing two character values, an out-of-range index in a part that is not evaluated, the `#` operator on a named constant, numeric object model enums (quoted), `sbc.uptime` in arithmetic or comparisons, `floor()`, `ceil()`, `round()` and `pow()` with a result of exactly 2147483648, and `abs()` and `mod()` of the lowest integer
+- Hexadecimal literals too large for 64 bits, exponents without digits and parameter values out of range failed with an internal error instead of being reported as invalid
+- `skip` executed the rest of its line as another code, `echo` failed to split its arguments after an empty string, and flow control keywords sent from a console, `fileread()` of a missing file and codes that are not supported in SBC mode like `M22` and `M998` failed with an internal error instead of an error reply
+- `M586.4` accepted empty strings
 
 Version 3.7.0 (changes since 3.6.3)
 =============

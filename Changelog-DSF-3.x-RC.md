@@ -73,6 +73,8 @@ Bug fixes:
 - A hexadecimal literal too large for 64 bits and an exponent without digits failed with an internal error instead of a parse error
 - Parameter values out of range failed with an internal error instead of being reported as invalid
 - A job file starting another print with `M23`, `M32` or `M37` deadlocked at the end of the file until an emergency stop
+- A code from a macro that was aborted while the code completed, e.g. by a following `M99`, was not processed as executed, so `M24` from such a macro could leave the job paused
+- A pause during `M606 S1` kept the second job file from being started
 
 Version 3.6.5 (in preparation, changes since 3.6.4)
 =============
