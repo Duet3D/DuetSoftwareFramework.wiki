@@ -94,6 +94,7 @@ Changed behaviour:
 - `M559` and `M560` sent via DSF are rejected with a clear error message, because the file data cannot follow a code sent via DSF. They remain usable on USB and serial inputs of the main board
 - Deleting the root directory of a volume is refused by `M472`, by the HTTP delete requests and by delete requests from the firmware
 - `M112` is only completed once the emergency stop has been sent to the firmware
+- A meta command or a `G0` to `G3` move that fails in a job file or macro aborts that file and everything that called it, as RepRapFirmware does in standalone mode. Before, a job carried on and a macro could still execute the lines that followed
 - Updated pipInstall2 to v2.4.2 (thanks stuartofmt). An existing virtual environment of a plugin is reused, and packages that are no longer needed are removed from it
 - The plugin service sends SIGTERM to a running Python package installation when it shuts down, so that the installer can clean up after itself
 
@@ -109,7 +110,13 @@ Bug fixes:
 - A job that was paused again while it waited to be resumed ran to its end without sending any further codes
 - A pause during `M606 S1` kept the second job file from being started, and a job paused before its first code had been executed went back to the start of the file
 - `M24`, `M32` and `M37` from a macro that was aborted right after them, e.g. by `M99`, could leave the job waiting
+- `M24` while a job was running made RepRapFirmware start the file again
 - An emergency stop could get lost and terminate DCS when a macro file finished at the same time
+- An emergency stop before the print file info of a chained file had been sent terminated DCS
+- A code that the firmware passed on to DSF got no reply when it failed in DSF or could not be parsed, so its input channel stayed blocked
+- A date after the year 9999 reported by RepRapFirmware terminated DCS
+- `rr_upload` wrote directly to the target file, so a failed upload destroyed the existing file
+- DuetPiManagementPlugin could stay stopped after an update with `M997 S2`
 - No code was sent on any channel after an emergency stop until DCS was restarted when RepRapFirmware had no codes left to process
 - A code that failed in a processing stage was never completed and blocked its channel, e.g. `M122 P{0}`
 - Code interceptors of the executed stage with auto-flush blocked their channel, and wildcard filters threw an exception for codes shorter than the filter
