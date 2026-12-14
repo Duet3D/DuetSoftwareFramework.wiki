@@ -5,8 +5,14 @@ Compatible versions:
 - RepRapFirmware 3.7.2-rc.1
 - DuetWebControl 3.7.2-rc.1
 
+API changes:
+- Added `CodeFlags.HasEncapsulatedComment`, which the code parser sets when a code contains a comment in round brackets
+
 Changed behaviour:
 - USB mode uses an own serial driver instead of `System.IO.Ports`, which makes code streaming over USB about as fast as over SPI
+- A code with a comment in round brackets, e.g. `G1 X10 (comment)`, is rejected with an error unless the machine is in CNC mode (`M453`), the only mode in which RepRapFirmware supports these comments. Previously DSF treated round brackets as a comment in every machine mode
+- A comment in round brackets that is not closed ends with the line. Previously it was a parser error
+- The code parser reports an error for a parameter value that is too big for a floating-point number (e.g. `X1e40`), for a command number with more than one decimal place unless the extra digits are zeros (e.g. `G0.001`), and for a line number above 2147483647. Previously infinity was passed on to the firmware, the extra digits were ignored and the line number was dropped
 
 Bug fixes:
 - The Duet could come back under another `ttyACM` device after `M999` in USB mode because the serial device was still open when it re-enumerated
