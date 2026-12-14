@@ -1,3 +1,20 @@
+Version 3.7.2-rc.1 (in preparation, changes since 3.7.1)
+=============
+
+Compatible versions:
+- RepRapFirmware 3.7.2-rc.1
+- DuetWebControl 3.7.2-rc.1
+
+Changed behaviour:
+- USB mode uses an own serial driver instead of `System.IO.Ports`, which makes code streaming over USB about as fast as over SPI
+
+Bug fixes:
+- The Duet could come back under another `ttyACM` device after `M999` in USB mode because the serial device was still open when it re-enumerated
+- A job with forked input streams (`M606 S1`) never ended when it was aborted, e.g. by the `abort` command, because only one of the two file channels was aborted
+- A job started after a cancelled job with forked input streams inherited its forked state and selected motion system
+- A pause from a console or trigger right at the end of a job file could leave the machine paused with no file selected, so the print could neither be resumed nor cancelled
+- After a pause from a console or trigger, a forked input stream could send its moves to the wrong motion system when it had already read past an `M596`
+
 Version 3.7.1-rc.1 (changes since 3.7.0)
 =============
 
