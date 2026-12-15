@@ -94,6 +94,8 @@ In case your plugin needs one or more plugins to be loaded first, you can specif
 
 Like for DWC, dependencies to other plugins may be defined for SBC components. Specify the ID(s) of required plugin(s) in `sbcPluginDependencies` to ensure they are started before your plugin. In addition, package dependencies from `apt` can be specified in the `sbcPackageDependencies` list. These packages are attempted to be installed as part of the plugin installation routine.
 
+Starting from DSF 3.7.2, the packages are installed before the Python dependencies (see below), so a Python package that is built during the installation can rely on them. Older versions install the Python dependencies first. Packages that were not present before the plugin was installed are removed again when the installation fails or when the plugin is uninstalled, unless another installed plugin lists them too. Packages that were present before are never removed.
+
 Some packages ship a systemd service that starts on its own and then holds the device or port your plugin wants to use (the `motion` package does this with `motion.service`). List such units in `sbcMaskedUnits` to keep them from running:
 
 ```
@@ -104,7 +106,7 @@ Some packages ship a systemd service that starts on its own and then holds the d
 - Units must be given by their full name (`motion.service`, not `motion`) and `sbcPackageDependencies` must not be empty.
 - A unit is only masked if it does not exist on the system before the plugin is installed. If the package is installed already, its unit is left alone, so a plugin can never turn off a service that is in use. In that case the user has to mask the unit manually (`sudo systemctl mask --now motion.service`).
 - The unit is masked before the packages are installed, so it is never started. If none of the installed packages provides the unit, it is unmasked again.
-- The unit is unmasked when the plugin is uninstalled, or when the installation fails. If several plugins list the same unit, it stays masked until the last of them is uninstalled.
+- The unit is unmasked when the plugin is uninstalled, or when the installation fails. Starting from DSF 3.7.2 the package that provides it is removed first in both cases, provided the plugin installation brought it along. If several plugins list the same unit, it stays masked until the last of them is uninstalled.
 - This applies to plugins installed as ZIP files. Plugins installed as Debian packages have their dependencies installed by `dpkg`, which does not mask anything.
 
 ### SBC Python Dependencies
