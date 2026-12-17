@@ -7,6 +7,8 @@ Compatible versions:
 
 API changes:
 - Added `CodeFlags.HasEncapsulatedComment`, which the code parser sets when a code contains a comment in round brackets
+- Added `Fan.Monitor` (`fans[].monitor`) with `Max`, `Min` and `SpinUpTime`, and the `TachoError` pause reason
+- `MotionSystem.Rotation` (`move.motionSystems[].rotation`) is no longer a live field
 
 Changed behaviour:
 - USB mode uses an own serial driver instead of `System.IO.Ports`, which makes code streaming over USB about as fast as over SPI
@@ -16,6 +18,7 @@ Changed behaviour:
 - Packages from `sbcPackageDependencies` that were not present before a plugin was installed are removed again when the installation fails or the plugin is uninstalled, unless another plugin lists them. The new settings `CheckPackageCommand`, `CheckPackageArguments`, `UninstallPackageCommand` and `UninstallPackageArguments` in `plugins.json` control this
 - Plugin packages are installed with `apt-get` instead of `apt` on new installations. An existing `plugins.json` is not changed
 - The code parser reports an error for a parameter value that is too big for a floating-point number (e.g. `X1e40`), for a command number with more than one decimal place unless the extra digits are zeros (e.g. `G0.001`), and for a line number above 2147483647. Previously infinity was passed on to the firmware, the extra digits were ignored and the line number was dropped
+- The code parser reports an error for an empty driver ID, e.g. `M584 X0.1:`, and for a driver ID with a board address above 126 or a driver number above 255. The `P` parameter of `M970.3` is parsed as a driver ID
 
 Bug fixes:
 - The Duet could come back under another `ttyACM` device after `M999` in USB mode because the serial device was still open when it re-enumerated
