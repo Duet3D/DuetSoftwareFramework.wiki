@@ -19,6 +19,8 @@ Changed behaviour:
 - Plugin packages are installed with `apt-get` instead of `apt` on new installations. An existing `plugins.json` is not changed
 - The code parser reports an error for a parameter value that is too big for a floating-point number (e.g. `X1e40`), for a command number with more than one decimal place unless the extra digits are zeros (e.g. `G0.001`), and for a line number above 2147483647. Previously infinity was passed on to the firmware, the extra digits were ignored and the line number was dropped
 - The code parser reports an error for an empty driver ID, e.g. `M584 X0.1:`, and for a driver ID with a board address above 126 or a driver number above 255. The `P` parameter of `M970.3` is parsed as a driver ID
+- All Debian packages include a copyright file in `/usr/share/doc/<package>/copyright` that names the licences of their files, so SBOM tools of the target system see them
+- The packages require the Debian bookworm versions of `curl`, `libunwind8`, `gettext`, `libcap2-bin`, `openssl` and `unattended-upgrades` as minimum, which the software BOMs give as the versions of these dependencies
 
 Bug fixes:
 - The Duet could come back under another `ttyACM` device after `M999` in USB mode because the serial device was still open when it re-enumerated
