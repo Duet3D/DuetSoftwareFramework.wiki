@@ -107,12 +107,12 @@ Bug fixes:
 - A code from a macro that was aborted while the code completed, e.g. by a following `M99`, was not processed as executed, so `M24` from such a macro could leave the job paused
 - A pause during `M606 S1` kept the second job file from being started
 
-Version 3.6.5 (in preparation, changes since 3.6.4)
+Version 3.6.5-rc.1 (in preparation, changes since 3.6.4)
 =============
 
 Compatible versions:
-- RepRapFirmware 3.6.5
-- DuetWebControl 3.6.5
+- RepRapFirmware 3.6.5-rc.1
+- DuetWebControl 3.6.5-rc.1
 
 New features:
 - Added `sbcMaskedUnits` to the plugin manifest for systemd units that the package dependencies of a plugin bring along and that must not run, e.g. `motion.service`. Only units that do not exist before the plugin is installed are masked, and they are unmasked again when the last plugin listing them is uninstalled
@@ -128,6 +128,10 @@ Changed behaviour:
 - A meta command or a `G0` to `G3` move that fails in a job file or macro aborts that file and everything that called it, as RepRapFirmware does in standalone mode. Before, a job carried on and a macro could still execute the lines that followed
 - Updated pipInstall2 to v2.4.2 (thanks stuartofmt). An existing virtual environment of a plugin is reused, and packages that are no longer needed are removed from it
 - The plugin service sends SIGTERM to a running Python package installation when it shuts down, so that the installer can clean up after itself
+- `M20` and the file lists return their entries sorted by name
+- `M30` reports an error if the file does not exist, and `M36.1` and `M36.2` report one if the `P` parameter is missing
+- Driver numbers are checked for the ranges RepRapFirmware accepts, and `M586.4` rejects empty strings
+- Meta commands that are only valid in files, e.g. `if`, report `Bad command` when they are sent from elsewhere
 
 Bug fixes:
 - A plugin whose installation failed, e.g. because a package or Python dependency could not be installed, left its files behind and could not be uninstalled. Failed installations are rolled back now
@@ -165,6 +169,15 @@ Bug fixes:
 - The SPI link never recovered when RepRapFirmware restarted while DCS was running
 - A packet running past the end of an SPI transfer was read from the data of an earlier transfer
 - The whole transfer was restarted when only DSF had received bad data from RepRapFirmware
+- A job paused between two commands executed the last command again when it was resumed
+- A pause during the last moves of a job left the machine paused with no job file selected, so the job could be neither resumed nor cancelled
+- When one file of a job forked with `M606 S1` was aborted, the other one waited forever
+- A new job could start on the motion system that the previous job had selected
+- The file info sent to RepRapFirmware at the start of a job could be lost when an object model update came in at the same time
+- `M36` returned invalid JSON when the file info could not be read
+- `fileread()` of a file that cannot be opened caused an HTTP 500 error
+- Custom `rr_` HTTP endpoints of plugins stopped working when the list of HTTP endpoints changed
+- `DuetHttpClient` did not refresh the thumbnails of the job file in standalone mode
 
 Version 3.6.4-rc.1 (changes since 3.6.3)
 =============
