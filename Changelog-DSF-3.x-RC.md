@@ -173,6 +173,7 @@ Bug fixes:
 - A pause during the last moves of a job left the machine paused with no job file selected, so the job could be neither resumed nor cancelled
 - When one file of a job forked with `M606 S1` was aborted, the other one waited forever
 - A new job could start on the motion system that the previous job had selected
+- When a request to lock the movement was cancelled before the firmware had granted it, e.g. because a job was aborted, movement could stay locked
 - The file info sent to RepRapFirmware at the start of a job could be lost when an object model update came in at the same time
 - `M36` returned invalid JSON when the file info could not be read
 - `fileread()` of a file that cannot be opened caused an HTTP 500 error
